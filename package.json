@@ -5,6 +5,9 @@
   "files": [
     "dist"
   ],
+  "repository": {
+    "url": "https://github.com/michielkoning/library.git"
+  },
   "main": "./dist/library.umd.cjs",
   "module": "./dist/library.js",
   "exports": {
