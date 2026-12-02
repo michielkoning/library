@@ -1,6 +1,6 @@
 {
   "name": "@m11g/library",
-  "version": "0.0.42",
+  "version": "0.0.43",
   "type": "module",
   "files": [
     "dist"
