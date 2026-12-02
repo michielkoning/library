@@ -144,6 +144,7 @@ button {
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-bold);
   line-height: 1;
+  text-box: trim-both cap alphabetic;
   color: var(--btn-text-color);
   text-align: center;
   text-transform: uppercase;
@@ -155,7 +156,6 @@ button {
     background-color var(--transition),
     text-decoration var(--transition),
     opacity var(--transition);
-  text-box: trim-both cap alphabetic;
 
   &:hover:not(:disabled) {
     background-color: var(--btn-background-color-hover);

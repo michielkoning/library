@@ -29,8 +29,8 @@ textarea {
 
   @supports (field-sizing: content) {
     min-block-size: 7lh;
-    resize: none;
     field-sizing: content;
+    resize: none;
   }
 }
 
