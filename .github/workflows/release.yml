@@ -58,6 +58,8 @@ jobs:
         run: git push --follow-tags
 
       - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           TAG=$(git describe --tags --abbrev=0)
           gh release create "$TAG" --generate-notes
