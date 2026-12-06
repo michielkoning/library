@@ -9,6 +9,8 @@ const props = defineProps<{
   successText: string;
   status: "idle" | "pending" | "success" | "error";
   errors: FormErrors<Record<string, string>>;
+  toolname: string
+  tooldescription: string
 }>();
 
 const emit = defineEmits<{
@@ -29,7 +31,13 @@ const submit = () => {
 
 <template>
   <app-notification v-if="status === 'success'" :title="successText" variant="success" />
-  <form v-else method="post" novalidate @submit.prevent="submit">
+  <form
+    v-else
+    method="post"
+    novalidate
+    :toolname
+    :tooldescription
+    @submit.prevent="submit">
     <slot />
     <div aria-live="assertive">
       <app-notification

@@ -9,6 +9,7 @@ const props = defineProps<{
   name: string;
   placeholder?: string;
   autocomplete?: AutoFillField;
+  toolparamdescription: string
 }>();
 
 const id = useId();
@@ -35,6 +36,7 @@ const validationListeners = {
         :name
         type="search"
         :autocomplete
+        :toolparamdescription
         :value
         :placeholder
         :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"

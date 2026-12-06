@@ -10,6 +10,7 @@ const props = withDefaults(
     title: string;
     name: string;
     placeholder?: string;
+    toolparamdescription: string
   }>(),
   {
     autocomplete: undefined,
@@ -42,6 +43,7 @@ const validationListeners = {
       :type
       :autocomplete
       :value
+      :toolparamdescription
       :placeholder
       :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"
       v-on="validationListeners"

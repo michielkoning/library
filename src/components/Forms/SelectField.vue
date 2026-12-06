@@ -8,6 +8,7 @@ const props = defineProps<{
   // type: 'directors' | 'authors'
   name: string;
   title: string;
+  toolparamdescription: string
   options: {
     value?: string | number;
     title: string;
@@ -35,6 +36,7 @@ const validationListeners = {
       :id
       :value
       :name
+      :toolparamdescription
       :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"
       v-on="validationListeners"
     >

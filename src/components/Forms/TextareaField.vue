@@ -7,6 +7,7 @@ const props = defineProps<{
   title: string;
   name: string;
   placeholder?: string;
+  toolparamdescription: string
 }>();
 
 const id = useId();
@@ -32,6 +33,7 @@ const validationListeners = {
       :value
       :name
       :placeholder
+      :toolparamdescription
       :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"
       v-on="validationListeners"
     />

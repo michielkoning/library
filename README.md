@@ -1,48 +1,45 @@
-# library
+# @m11g/library
 
-This template should help get you started developing with Vue 3 in Vite.
+A Vue 3 component library for building interfaces with shared styles and theme tokens. It includes buttons, dialogs, popovers, notifications, navigation components, carousels, and form controls. The components are written in TypeScript. The repository also includes a Vite demo app for trying components and inspecting the color palette.
 
-## Recommended IDE Setup
+## Use in a Vue app
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+```sh
+pnpm add @m11g/library
+```
 
-## Recommended Browser Setup
+Import the components you need and load the base stylesheet once in your app. You can also load the bundled WDT theme for its colors and typography.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+```vue
+<script setup lang="ts">
+import { AppButton } from '@m11g/library'
+import '@m11g/library/style.css'
+import '@m11g/library/wdt.css'
+</script>
 
-## Type Support for `.vue` Imports in TS
+<template>
+  <AppButton title="Learn more" href="/about" />
+</template>
+```
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Run the demo locally
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setupp
+Use Node.js 22.18 or later in the 22.x series, or Node.js 24.12 or later. From the repository root, run these commands with pnpm.
 
 ```sh
 pnpm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scroll spy, and colors.
 
-```sh
-pnpm build
-```
+## Development commands
 
-### Lint with [ESLint](https://eslint.org/)
+| Command | What it does |
+| --- | --- |
+| `pnpm type-check` | Checks Vue and TypeScript types. |
+| `pnpm build` | Runs type checking and builds the library into `dist/`. |
+| `pnpm lint` | Runs Oxlint, ESLint, and Stylelint with automatic fixes enabled. |
+| `pnpm format` | Formats files in `src/`. |
 
-```sh
-pnpm lint
-```
+Public component exports are defined in `src/index.ts`. Component source lives in `src/components/`, shared CSS and themes in `src/assets/css/`, and demo pages in `src/views/`.

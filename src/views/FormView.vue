@@ -60,6 +60,8 @@ const submit = handleSubmit(() => {
 <template>
   <center-wrapper>
     <app-form
+    tooldescription="Form"
+    toolname="form"
       :errors
       button-title="Reactie plaatsen"
       success-text="success"
@@ -67,10 +69,11 @@ const submit = handleSubmit(() => {
       @submit-form="submit"
     >
       <form-fieldset title="Adres" :columns="3">
-        <search-field name="search" title="Zoeken" class="search" />
-        <text-field name="name" title="Name" autocomplete="name" />
-        <text-field name="email" title="Email" type="email" autocomplete="email" />
+        <search-field toolparamdescription="Search" name="search" title="Zoeken" class="search" />
+        <text-field name="name" title="Name" toolparamdescription="Name" autocomplete="name" />
+        <text-field name="email" title="Email" toolparamdescription="Email" type="email" autocomplete="email" />
         <select-field
+          toolparamdescription="Select"
           :options="[
             {
               title: 'Option 1',
@@ -88,7 +91,7 @@ const submit = handleSubmit(() => {
           name="select"
           title="Opties"
         />
-        <textarea-field name="comment" title="Reactie" class="comment" />
+        <textarea-field toolparamdescription="Comment" name="comment" title="Reactie" class="comment" />
       </form-fieldset>
       <radio-group
         class="options"
