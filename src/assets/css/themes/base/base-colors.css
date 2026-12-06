@@ -1,11 +1,11 @@
 /* BASE */
-@import "./../chakra/gray.css";
+@import './../chakra/gray.css';
 
 /* NOTIFICATIONS */
-@import "./../chakra/red.css";
-@import "./../chakra/green.css";
-@import "./../chakra/orange.css";
-@import "./../chakra/blue.css";
+@import './../chakra/red.css';
+@import './../chakra/green.css';
+@import './../chakra/orange.css';
+@import './../chakra/blue.css';
 
 :root {
   /* MUTED */

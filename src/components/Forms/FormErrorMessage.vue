@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 defineProps<{
-  errorMessage?: string;
-}>();
+  errorMessage?: string
+}>()
 </script>
 
 <template>

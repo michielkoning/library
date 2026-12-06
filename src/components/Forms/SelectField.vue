@@ -1,33 +1,33 @@
 <script lang="ts" setup>
-import { useField } from "vee-validate";
-import { toRefs, useId } from "vue";
-import FormField from "./FormField.vue";
-import { Icon } from "@iconify/vue";
+import { useField } from 'vee-validate'
+import { toRefs, useId } from 'vue'
+import FormField from './FormField.vue'
+import { Icon } from '@iconify/vue'
 
 const props = defineProps<{
   // type: 'directors' | 'authors'
-  name: string;
-  title: string;
+  name: string
+  title: string
   toolparamdescription: string
   options: {
-    value?: string | number;
-    title: string;
-  }[];
-}>();
+    value?: string | number
+    title: string
+  }[]
+}>()
 
-const id = useId();
+const id = useId()
 
-const { name } = toRefs(props);
+const { name } = toRefs(props)
 
 // we don't provide any rules here because we are using form-level validation
 // https://vee-validate.logaretm.com/v4/guide/validation#form-level-validation
 const { value, handleChange, errorMessage } = useField<string>(name, undefined, {
   validateOnValueUpdate: false,
-});
+})
 
 const validationListeners = {
   change: handleChange,
-};
+}
 </script>
 
 <template>
@@ -42,10 +42,7 @@ const validationListeners = {
     >
       <button>
         <selectedcontent />
-        <icon
-          icon="solar:alt-arrow-down-outline"
-          class="icon"
-        />
+        <icon icon="solar:alt-arrow-down-outline" class="icon" />
       </button>
       <option v-for="option in options" :key="option.value" :value="option.value">
         {{ option.title }}
@@ -81,7 +78,7 @@ select {
     display: block;
     inline-size: 1em;
     aspect-ratio: 1.348;
-    content: "";
+    content: '';
     background: currentcolor;
     clip-path: var(--check);
     fill: currentcolor;
@@ -97,9 +94,9 @@ select {
     }
   }
 
-  &[value=""] {
+  &[value=''] {
     &::before {
-      content: "-";
+      content: '-';
       opacity: 0;
     }
   }

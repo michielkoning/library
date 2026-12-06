@@ -1,14 +1,14 @@
 <script lang="ts" setup>
 withDefaults(
   defineProps<{
-    size?: "full" | "sm" |"md" | "lg" | 'xlg';
-    top?: boolean;
+    size?: 'full' | 'sm' | 'md' | 'lg' | 'xlg'
+    top?: boolean
   }>(),
   {
     top: false,
-    size: "lg",
+    size: 'lg',
   },
-);
+)
 </script>
 
 <template>

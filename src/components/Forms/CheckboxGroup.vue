@@ -1,24 +1,24 @@
 <script lang="ts" setup>
-import { useField } from "vee-validate";
-import { toRefs } from "vue";
-import FormErrorMessage from "./FormErrorMessage.vue";
-import CheckboxField from "./CheckboxField.vue";
+import { useField } from 'vee-validate'
+import { toRefs } from 'vue'
+import FormErrorMessage from './FormErrorMessage.vue'
+import CheckboxField from './CheckboxField.vue'
 
 const props = defineProps<{
   // type: 'directors' | 'authors'
-  name: string;
-  title: string;
+  name: string
+  title: string
   options: {
-    value: string | number;
-    title: string;
-  }[];
-}>();
+    value: string | number
+    title: string
+  }[]
+}>()
 
-const { name } = toRefs(props);
+const { name } = toRefs(props)
 
 // we don't provide any rules here because we are using form-level validation
 // https://vee-validate.logaretm.com/v4/guide/validation#form-level-validation
-const { errorMessage } = useField<string>(name);
+const { errorMessage } = useField<string>(name)
 </script>
 
 <template>

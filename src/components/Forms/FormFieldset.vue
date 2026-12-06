@@ -1,13 +1,13 @@
 <script lang="ts" setup>
 withDefaults(
   defineProps<{
-    title: string;
-    columns?: number;
+    title: string
+    columns?: number
   }>(),
   {
     columns: 1,
   },
-);
+)
 </script>
 
 <template>

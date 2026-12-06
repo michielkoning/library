@@ -1,67 +1,67 @@
 <script setup lang="ts">
-import CenterWrapper from "@/components/CenterWrapper.vue";
-import AppForm from "@/components/Forms/AppForm.vue";
-import FormFieldset from "@/components/Forms/FormFieldset.vue";
-import SelectField from "@/components/Forms/SelectField.vue";
-import TextareaField from "@/components/Forms/TextareaField.vue";
-import TextField from "@/components/Forms/TextField.vue";
-import { z } from "zod";
-import { toTypedSchema } from "@vee-validate/zod";
-import { useForm } from "vee-validate";
-import { ref, type Ref } from "vue";
-import RadioGroup from "@/components/Forms/RadioGroup.vue";
-import SearchField from "@/components/Forms/SearchField.vue";
-import CheckboxGroup from "@/components/Forms/CheckboxGroup.vue";
+import CenterWrapper from '@/components/CenterWrapper.vue'
+import AppForm from '@/components/Forms/AppForm.vue'
+import FormFieldset from '@/components/Forms/FormFieldset.vue'
+import SelectField from '@/components/Forms/SelectField.vue'
+import TextareaField from '@/components/Forms/TextareaField.vue'
+import TextField from '@/components/Forms/TextField.vue'
+import { z } from 'zod'
+import { toTypedSchema } from '@vee-validate/zod'
+import { useForm } from 'vee-validate'
+import { ref, type Ref } from 'vue'
+import RadioGroup from '@/components/Forms/RadioGroup.vue'
+import SearchField from '@/components/Forms/SearchField.vue'
+import CheckboxGroup from '@/components/Forms/CheckboxGroup.vue'
 
 const { handleSubmit, errors, values } = useForm({
-  name: "form",
+  name: 'form',
   validationSchema: toTypedSchema(
     z.object({
       search: z.string(),
-      name: z.string().min(1, "Het veld naam is verplicht"),
+      name: z.string().min(1, 'Het veld naam is verplicht'),
       comment: z.string(),
       email: z.email({
-        error: "Het veld email is niet correct",
+        error: 'Het veld email is niet correct',
       }),
-      select: z.enum(["option 1", "option 2", "option 3", ""]).refine((val) => val !== "", {
-        error: "Het veld select is verplicht",
+      select: z.enum(['option 1', 'option 2', 'option 3', '']).refine((val) => val !== '', {
+        error: 'Het veld select is verplicht',
       }),
-      radio: z.enum(["option 1", "option 2", "option 3", ""]).refine((val) => val !== "", {
-        error: "Het veld radio is verplicht",
+      radio: z.enum(['option 1', 'option 2', 'option 3', '']).refine((val) => val !== '', {
+        error: 'Het veld radio is verplicht',
       }),
       checkboxes: z
-        .array(z.enum(["option 1", "option 2", "option 3", ""]))
+        .array(z.enum(['option 1', 'option 2', 'option 3', '']))
         .refine((val) => val.length, {
-          error: "Het veld checkboxes is verplicht",
+          error: 'Het veld checkboxes is verplicht',
         }),
     }),
   ),
   initialValues: {
-    search: "",
-    name: "",
-    comment: "",
-    select: "",
-    email: "",
-    radio: "option 2",
-    checkboxes: ["option 1"],
+    search: '',
+    name: '',
+    comment: '',
+    select: '',
+    email: '',
+    radio: 'option 2',
+    checkboxes: ['option 1'],
   },
-});
+})
 
-const status: Ref<"idle" | "pending" | "success" | "error"> = ref("idle");
+const status: Ref<'idle' | 'pending' | 'success' | 'error'> = ref('idle')
 
 const submit = handleSubmit(() => {
-  status.value = "pending";
+  status.value = 'pending'
   setTimeout(() => {
-    status.value = "success";
-  }, 2000);
-});
+    status.value = 'success'
+  }, 2000)
+})
 </script>
 
 <template>
   <center-wrapper>
     <app-form
-    tooldescription="Form"
-    toolname="form"
+      tooldescription="Form"
+      toolname="form"
       :errors
       button-title="Reactie plaatsen"
       success-text="success"
@@ -71,7 +71,13 @@ const submit = handleSubmit(() => {
       <form-fieldset title="Adres" :columns="3">
         <search-field toolparamdescription="Search" name="search" title="Zoeken" class="search" />
         <text-field name="name" title="Name" toolparamdescription="Name" autocomplete="name" />
-        <text-field name="email" title="Email" toolparamdescription="Email" type="email" autocomplete="email" />
+        <text-field
+          name="email"
+          title="Email"
+          toolparamdescription="Email"
+          type="email"
+          autocomplete="email"
+        />
         <select-field
           toolparamdescription="Select"
           :options="[
@@ -91,7 +97,12 @@ const submit = handleSubmit(() => {
           name="select"
           title="Opties"
         />
-        <textarea-field toolparamdescription="Comment" name="comment" title="Reactie" class="comment" />
+        <textarea-field
+          toolparamdescription="Comment"
+          name="comment"
+          title="Reactie"
+          class="comment"
+        />
       </form-fieldset>
       <radio-group
         class="options"

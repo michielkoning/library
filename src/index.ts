@@ -12,15 +12,15 @@ import AppDialog from '@/components/AppDialog.vue'
 import AppPopover from '@/components/AppPopover.vue'
 import ClickableWrapper from '@/components/ClickableWrapper.vue'
 import SummaryDetails from '@/components/SummaryDetails.vue'
-import AppForm from '@/components/Forms/AppForm.vue';
-import FormField from '@/components/Forms/FormField.vue';
-import RadioGroup from '@/components/Forms/RadioGroup.vue';
-import SelectField from '@/components/Forms/SelectField.vue';
-import TextareaField from '@/components/Forms/TextareaField.vue';
-import FormErrorMessage from '@/components/Forms/FormErrorMessage.vue';
-import FormFieldset from '@/components/Forms/FormFieldset.vue';
-import SearchField from '@/components/Forms/SearchField.vue';
-import TextField from '@/components/Forms/TextField.vue';
+import AppForm from '@/components/Forms/AppForm.vue'
+import FormField from '@/components/Forms/FormField.vue'
+import RadioGroup from '@/components/Forms/RadioGroup.vue'
+import SelectField from '@/components/Forms/SelectField.vue'
+import TextareaField from '@/components/Forms/TextareaField.vue'
+import FormErrorMessage from '@/components/Forms/FormErrorMessage.vue'
+import FormFieldset from '@/components/Forms/FormFieldset.vue'
+import SearchField from '@/components/Forms/SearchField.vue'
+import TextField from '@/components/Forms/TextField.vue'
 
 export {
   AppButton,

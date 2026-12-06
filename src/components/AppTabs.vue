@@ -1,55 +1,55 @@
 <script lang="ts" setup>
-import { computed, ref, useId, useTemplateRef } from "vue";
+import { computed, ref, useId, useTemplateRef } from 'vue'
 
 const props = defineProps<{
   tabs: {
-    id: string;
-    title: string;
-  }[];
-}>();
+    id: string
+    title: string
+  }[]
+}>()
 
-const selectedTab = ref(0);
+const selectedTab = ref(0)
 
-const id = useId();
+const id = useId()
 
-const anchor = computed(() => `--${id}`);
+const anchor = computed(() => `--${id}`)
 
 const nextTab = () => {
   if (selectedTab.value === props.tabs.length - 1) {
-    goToTab(0);
+    goToTab(0)
   } else {
-    goToTab(selectedTab.value + 1);
+    goToTab(selectedTab.value + 1)
   }
-};
+}
 
 const previousTab = () => {
   if (selectedTab.value === 0) {
-    goToTab(props.tabs.length - 1);
+    goToTab(props.tabs.length - 1)
   } else {
-    goToTab(selectedTab.value - 1);
+    goToTab(selectedTab.value - 1)
   }
-};
+}
 
 const firstTab = () => {
-  goToTab(0);
-};
+  goToTab(0)
+}
 
 const lastTab = () => {
-  goToTab(props.tabs.length - 1);
-};
+  goToTab(props.tabs.length - 1)
+}
 
-const tabButtons = useTemplateRef("button");
+const tabButtons = useTemplateRef('button')
 
 const goToTab = (tab: number) => {
   if (tabButtons.value?.length && tabButtons.value[tab]) {
-    tabButtons.value[tab].focus();
+    tabButtons.value[tab].focus()
   }
-  selectedTab.value = tab;
-};
+  selectedTab.value = tab
+}
 
 const total = computed(() => {
-  return props.tabs.length;
-});
+  return props.tabs.length
+})
 </script>
 
 <template>
@@ -122,7 +122,7 @@ const total = computed(() => {
       /* stylelint-disable-next-line declaration-property-value-no-unknown */
       block-size: anchor-size(block);
       position-anchor: v-bind(anchor);
-      content: "";
+      content: '';
       background: var(--color-primary-solid);
       transition:
         left var(--transition),
@@ -130,7 +130,7 @@ const total = computed(() => {
     }
   }
 
-  [role="tab"] {
+  [role='tab'] {
     position: relative;
     inline-size: 100%;
     padding: var(--spacing-3) var(--spacing-2);
@@ -138,18 +138,18 @@ const total = computed(() => {
     text-align: center;
     transition: background var(--transition);
 
-    &:hover:not([aria-selected="true"]) {
+    &:hover:not([aria-selected='true']) {
       color: var(--color-primary-fg);
       background-color: var(--color-primary-subtle);
     }
 
-    &[aria-selected="true"] {
+    &[aria-selected='true'] {
       anchor-name: v-bind(anchor);
       color: var(--color-primary-fg);
     }
   }
 
-  [role="tabpanel"] {
+  [role='tabpanel'] {
     display: none;
     opacity: 0;
     transition:
@@ -165,7 +165,7 @@ const total = computed(() => {
   }
 
   @starting-style {
-    [role="tabpanel"].active {
+    [role='tabpanel'].active {
       opacity: 0;
     }
   }

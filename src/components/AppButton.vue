@@ -1,52 +1,43 @@
 <script lang="ts" setup>
-import { Icon } from "@iconify/vue";
-import { computed } from "vue";
-import type { RouteLocationRaw } from "vue-router";
+import { Icon } from '@iconify/vue'
+import { computed } from 'vue'
+import type { RouteLocationRaw } from 'vue-router'
 
 const props = withDefaults(
   defineProps<{
-    to?: RouteLocationRaw;
+    to?: RouteLocationRaw
     href?: string
-    type?: "submit" | "button";
-    variant?: "solid" | "outline" | "subtle";
-    theme?: "primary" | "secondary" | "accent";
-    title: string;
-    disabled?: boolean;
-    icon?: string;
-    loading?: boolean;
+    type?: 'submit' | 'button'
+    variant?: 'solid' | 'outline' | 'subtle'
+    theme?: 'primary' | 'secondary' | 'accent'
+    title: string
+    disabled?: boolean
+    icon?: string
+    loading?: boolean
   }>(),
   {
-    theme: "primary",
+    theme: 'primary',
     href: undefined,
     to: undefined,
-    variant: "solid",
-    type: "button",
+    variant: 'solid',
+    type: 'button',
     disabled: false,
     icon: undefined,
     loading: false,
   },
-);
+)
 
 const defaultClasses = computed(() => {
   return [props.theme, props.variant]
-});
+})
 </script>
 
 <template>
-  <a
-    v-if="href"
-    :href
-    rel="noopener noreferrer"
-    :class="defaultClasses"
-  >
+  <a v-if="href" :href rel="noopener noreferrer" :class="defaultClasses">
     <icon v-if="icon" :icon />
     {{ title }}
   </a>
-  <router-link
-    v-else-if="to"
-    :to
-    :class="defaultClasses"
-  >
+  <router-link v-else-if="to" :to :class="defaultClasses">
     <icon v-if="icon" :icon />
     {{ title }}
   </router-link>
@@ -58,12 +49,10 @@ const defaultClasses = computed(() => {
         loading: loading ? 'loading' : undefined,
       },
     ]"
-    >
+  >
     <icon v-if="icon" :icon />
     {{ title }}
   </button>
-
-
 </template>
 
 <style lang="css" scoped>
@@ -175,7 +164,7 @@ button {
     display: inline-block;
     inline-size: 0.75rem;
     block-size: 0.75rem;
-    content: "";
+    content: '';
     border: 2px solid var(--btn-spinner-bg);
     border-block-end-color: var(--btn-spinner-border);
     border-radius: 50%;

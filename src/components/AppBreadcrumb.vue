@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-import { RouterLink, type RouteLocationRaw } from "vue-router";
+import { RouterLink, type RouteLocationRaw } from 'vue-router'
 
 defineProps<{
   pages: {
-    title: string;
-    to: RouteLocationRaw;
-  }[];
-}>();
+    title: string
+    to: RouteLocationRaw
+  }[]
+}>()
 </script>
 
 <template>
@@ -41,12 +41,12 @@ defineProps<{
     align-items: center;
 
     &:not(:last-child)::after {
-      content: "/";
+      content: '/';
     }
   }
 
   a {
-    &[aria-current="page"] {
+    &[aria-current='page'] {
       color: var(--color-fg);
 
       &:not(:hover) {

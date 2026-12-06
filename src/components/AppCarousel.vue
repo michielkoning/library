@@ -1,13 +1,13 @@
 <script lang="ts" setup>
-import { computed } from "vue";
+import { computed } from 'vue'
 
 const props = defineProps<{
-  items: string[];
-}>();
+  items: string[]
+}>()
 
 const total = computed(() => {
-  return props.items.length;
-});
+  return props.items.length
+})
 </script>
 
 <template>
@@ -45,7 +45,7 @@ ul {
     cursor: pointer;
     outline: 2px solid var(--color-black);
     outline-offset: 0;
-    content: "";
+    content: '';
     background-color: var(--color-gray-100);
     border: 0;
     opacity: 0.7;
@@ -106,7 +106,7 @@ li {
     inline-size: 0.75em;
     block-size: 0.75em;
     aspect-ratio: 1;
-    content: "";
+    content: '';
     background-color: var(--color-gray-100);
     border: 2px solid var(--color-black);
     border-radius: 50%;

@@ -1,14 +1,14 @@
 <script lang="ts" setup>
-import { computed } from "vue";
-import { useRoute } from "vue-router";
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 
 defineProps<{
-  totalPages: number;
-}>();
+  totalPages: number
+}>()
 
-const route = useRoute();
+const route = useRoute()
 
-const currentPage = computed(() => (route.query.page ? Number(route.query.page) : 1));
+const currentPage = computed(() => (route.query.page ? Number(route.query.page) : 1))
 </script>
 
 <template>

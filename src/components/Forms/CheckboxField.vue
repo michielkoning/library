@@ -1,27 +1,27 @@
 <script lang="ts" setup>
-import { useField } from "vee-validate";
-import { toRefs, useId } from "vue";
+import { useField } from 'vee-validate'
+import { toRefs, useId } from 'vue'
 
 const props = defineProps<{
-  name: string;
-  value: string | number;
-  title: string;
-}>();
+  name: string
+  value: string | number
+  title: string
+}>()
 
-const id = useId();
+const id = useId()
 
-const { name } = toRefs(props);
+const { name } = toRefs(props)
 
 // we don't provide any rules here because we are using form-level validation
 // https://vee-validate.logaretm.com/v4/guide/validation#form-level-validation
 const { checked, handleChange } = useField(name, undefined, {
-  type: "checkbox",
+  type: 'checkbox',
   checkedValue: props.value,
-});
+})
 
 const validationListeners = {
   change: handleChange,
-};
+}
 </script>
 
 <template>

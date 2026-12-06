@@ -1,10 +1,10 @@
 /* BASE */
-@import "./../base/base-colors.css";
+@import './../base/base-colors.css';
 
 /* THEME */
-@import "./../chakra/teal.css";
-@import "./../chakra/purple.css";
-@import "./../chakra/cyan.css";
+@import './../chakra/teal.css';
+@import './../chakra/purple.css';
+@import './../chakra/cyan.css';
 
 :root {
   /* BASE */

@@ -1,18 +1,18 @@
 <script lang="ts" setup>
-import { computed, useId } from "vue";
+import { computed, useId } from 'vue'
 
 defineProps<{
   pages: {
-    id: string;
-    title: string;
-  }[];
-}>();
+    id: string
+    title: string
+  }[]
+}>()
 
-const id = useId();
+const id = useId()
 
 const anchor = computed(() => {
-  return `--${id}`;
-});
+  return `--${id}`
+})
 </script>
 
 <template>
@@ -83,7 +83,7 @@ ol {
     /* stylelint-disable-next-line declaration-property-value-no-unknown */
     block-size: anchor-size(block);
     position-anchor: v-bind(anchor);
-    content: "";
+    content: '';
     background: var(--color-primary-solid);
     transition:
       top var(--transition),

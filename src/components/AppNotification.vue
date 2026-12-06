@@ -1,31 +1,31 @@
 <script lang="ts" setup>
-import { Icon } from "@iconify/vue";
-import { computed, ref } from "vue";
+import { Icon } from '@iconify/vue'
+import { computed, ref } from 'vue'
 
 const props = defineProps<{
-  title?: string;
-  variant: "error" | "info" | "success" | "warning";
-}>();
+  title?: string
+  variant: 'error' | 'info' | 'success' | 'warning'
+}>()
 
 const variantIcon = computed(() => {
   switch (props.variant) {
-    case "error":
-      return "solar:danger-triangle-bold";
-    case "info":
-      return "solar:info-circle-bold";
-    case "warning":
-      return "solar:danger-circle-bold";
-    case "success":
+    case 'error':
+      return 'solar:danger-triangle-bold'
+    case 'info':
+      return 'solar:info-circle-bold'
+    case 'warning':
+      return 'solar:danger-circle-bold'
+    case 'success':
     default:
-      return "solar:check-circle-bold";
+      return 'solar:check-circle-bold'
   }
-});
+})
 
 const colors = ref({
   bg: `var(--color-bg-${props.variant})`,
   fg: `var(--color-fg-${props.variant})`,
   border: `var(--color-border-${props.variant})`,
-});
+})
 </script>
 
 <template>

@@ -1,30 +1,30 @@
 <script lang="ts" setup>
-import CenterWrapper from "@/components/CenterWrapper.vue";
-import ScrollSpy from "@/components/ScrollSpy.vue";
+import CenterWrapper from '@/components/CenterWrapper.vue'
+import ScrollSpy from '@/components/ScrollSpy.vue'
 
 const pages = [
   {
-    id: "section-1",
-    title: "Section 1",
+    id: 'section-1',
+    title: 'Section 1',
   },
 
   {
-    id: "section-2",
-    title: "Section 2",
+    id: 'section-2',
+    title: 'Section 2',
   },
   {
-    id: "section-3",
-    title: "Section 3",
+    id: 'section-3',
+    title: 'Section 3',
   },
   {
-    id: "section-4",
-    title: "Section 4",
+    id: 'section-4',
+    title: 'Section 4',
   },
   {
-    id: "section-5",
-    title: "Section 5",
+    id: 'section-5',
+    title: 'Section 5',
   },
-];
+]
 </script>
 
 <template>

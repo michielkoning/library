@@ -1,17 +1,17 @@
 <script lang="ts" setup>
-import { Icon } from "@iconify/vue";
+import { Icon } from '@iconify/vue'
 
 withDefaults(
   defineProps<{
-    size?: "sm" | "md" | "lg" | "xlg";
-    id: string;
-    title: string;
+    size?: 'sm' | 'md' | 'lg' | 'xlg'
+    id: string
+    title: string
   }>(),
   {
     top: false,
-    size: "lg",
+    size: 'lg',
   },
-);
+)
 </script>
 
 <template>
