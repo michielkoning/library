@@ -8,13 +8,13 @@
   "repository": {
     "url": "https://github.com/michielkoning/library.git"
   },
-  "main": "./dist/library.umd.cjs",
+  "main": "./dist/library.cjs",
   "module": "./dist/library.js",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/library.js",
-      "require": "./dist/library.umd.cjs",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/library.cjs"
     },
     "./style.css": "./dist/index.css",
     "./wdt.css": "./dist/wdt.css"
