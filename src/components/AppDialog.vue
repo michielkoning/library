@@ -1,5 +1,8 @@
 <script lang="ts" setup>
 import { Icon } from '@iconify/vue'
+import { useId } from 'vue'
+
+const headingId = useId()
 
 withDefaults(
   defineProps<{
@@ -15,9 +18,9 @@ withDefaults(
 </script>
 
 <template>
-  <dialog :id="id" closedby="any" :class="`dialog-${size}`">
+  <dialog :id="id" :aria-labelledby="headingId" closedby="any" :class="`dialog-${size}`">
     <header>
-      <h2>{{ title }}</h2>
+      <h2 :id="headingId">{{ title }}</h2>
       <button :commandfor="id" command="close" class="btn-close">
         <icon icon="solar:close-circle-bold" />
       </button>
