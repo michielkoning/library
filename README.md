@@ -4,7 +4,7 @@ A Vue 3 component library for building interfaces with shared styles and theme t
 
 ## Use in a Vue app
 
-The library supports ES modules only. Replace CommonJS `require()` calls with named imports. Your app must provide Vue `^3.5.48` as a peer dependency. Both CSS import paths remain unchanged.
+The library supports ES modules only. Replace CommonJS `require()` calls with named imports. Your app must provide Vue `^3.5.48` as a peer dependency. Use a bundler that supports CSS imports and tree shaking.
 
 ```sh
 pnpm add @m11g/library
@@ -23,6 +23,10 @@ import '@m11g/library/wdt.css'
   <AppButton title="Learn more" href="/about" />
 </template>
 ```
+
+`style.css` now contains only shared element styles and variables. Keep that import when upgrading. Each component imports its own CSS, including styles for any child components it uses. For example, a Vite production build using only `AppButton` leaves out the carousel and form component styles. Loading `style.css` alone no longer provides component styles.
+
+For Vite SSR, set `ssr.noExternal: ['@m11g/library']` in your Vite config so Vite processes the CSS imports before Node loads the components.
 
 ## Browser support
 

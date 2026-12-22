@@ -1,14 +1,17 @@
+import { globSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
-import { resolve } from "path";
+import { basename, resolve } from "node:path";
+import { libInjectCss } from "vite-plugin-lib-inject-css";
 import dts from "unplugin-dts/vite";
 import { filterKnownWarnings } from "./vite-plugin-filter-warnings.ts";
 
 export default defineConfig({
   plugins: [
     filterKnownWarnings,
+    libInjectCss(),
     dts({
       processor: "vue",
       tsconfigPath: "./tsconfig.app.json",
@@ -25,12 +28,19 @@ export default defineConfig({
   build: {
     target: "esnext",
     lib: {
-      entry: [
-        resolve(import.meta.dirname, "src/index.ts"),
-        resolve(import.meta.dirname, "src/wdt.ts"),
-      ],
+      entry: {
+        library: resolve(import.meta.dirname, "src/index.ts"),
+        // Standalone CSS entries keep both public stylesheets opt-in.
+        index: resolve(import.meta.dirname, "src/assets/css/base.css"),
+        wdt: resolve(import.meta.dirname, "src/assets/css/themes/wdt/_base.css"),
+        ...Object.fromEntries(
+          globSync("src/components/**/*.vue", { cwd: import.meta.dirname }).map(
+            (file) => [basename(file, ".vue"), resolve(import.meta.dirname, file)],
+          ),
+        ),
+      },
       formats: ["es"],
-      fileName: "library",
+      fileName: (_, name) => `${name}.js`,
     },
     cssCodeSplit: true,
     rolldownOptions: {

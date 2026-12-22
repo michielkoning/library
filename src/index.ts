@@ -1,5 +1,3 @@
-import '@/assets/css/base.css'
-
 import AppBreadcrumb from '@/components/AppBreadcrumb/AppBreadcrumb.vue'
 import AppButton from '@/components/AppButton/AppButton.vue'
 import AppCarousel from '@/components/AppCarousel/AppCarousel.vue'
