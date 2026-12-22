@@ -11,15 +11,6 @@ importers:
       '@vee-validate/zod':
         specifier: ^4.15.1
         version: 4.15.1(vue@3.5.48(typescript@6.0.3))(zod@3.25.76)
-      vee-validate:
-        specifier: ^4.15.1
-        version: 4.15.1(vue@3.5.48(typescript@6.0.3))
-      vue:
-        specifier: ^3.5.48
-        version: 3.5.48(typescript@6.0.3)
-      vue-router:
-        specifier: ^5.7.6
-        version: 5.7.6(@vue/compiler-sfc@3.5.48)(rolldown@1.5.1)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sugarss@5.0.2(postcss@8.5.35)))(vue@3.5.48(typescript@6.0.3))
       zod:
         specifier: ^3.25.76
         version: 3.25.76
@@ -114,15 +105,24 @@ importers:
       unplugin-dts:
         specifier: ^1.1.2
         version: 1.1.2(@vue/language-core@3.4.3)(rolldown@1.5.1)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sugarss@5.0.2(postcss@8.5.35)))
+      vee-validate:
+        specifier: ^4.15.1
+        version: 4.15.1(vue@3.5.48(typescript@6.0.3))
       vite:
         specifier: ^8.4.4
         version: 8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sugarss@5.0.2(postcss@8.5.35))
       vite-plugin-vue-devtools:
         specifier: ^8.2.1
         version: 8.2.1(supports-color@10.2.2)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sugarss@5.0.2(postcss@8.5.35)))(vue@3.5.48(typescript@6.0.3))
+      vue:
+        specifier: ^3.5.48
+        version: 3.5.48(typescript@6.0.3)
       vue-eslint-parser:
         specifier: ^10.5.1
         version: 10.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)
+      vue-router:
+        specifier: ^5.7.6
+        version: 5.7.6(@vue/compiler-sfc@3.5.48)(rolldown@1.5.1)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sugarss@5.0.2(postcss@8.5.35)))(vue@3.5.48(typescript@6.0.3))
       vue-tsc:
         specifier: ^3.4.3
         version: 3.4.3(typescript@6.0.3)

@@ -43,3 +43,16 @@ Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scr
 | `pnpm format` | Formats files in `src/`. |
 
 Public component exports are defined in `src/index.ts`. Component source lives in `src/components/`, shared CSS and themes in `src/assets/css/`, and demo pages in `src/views/`.
+
+## Runtime dependencies
+
+Install the shared runtimes in your application so the library uses the same
+Vue instance, router context and form state as your components.
+
+```sh
+pnpm add vue@^3.5.48 vue-router@^5.7.6 vee-validate@^4.15.1
+```
+
+These ranges match the versions tested by the demo. All three are required
+peers because the library entry point imports them directly. The repository
+also installs them as development dependencies for local builds.
