@@ -16,7 +16,7 @@ withDefaults(
 </script>
 
 <template>
-  <dialog :id="id" closedby="any" :class="`dialog-${size}`">
+  <dialog :id="id" closedby="any" :aria-label="title" :class="`dialog-${size}`">
     <header>
       <h2>{{ title }}</h2>
       <button
