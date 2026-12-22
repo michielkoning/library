@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { Icon } from '@iconify/vue'
 import { computed } from 'vue'
-import type { RouteLocationRaw } from 'vue-router'
+import { RouterLink, type RouteLocationRaw } from 'vue-router'
 
 const props = withDefaults(
   defineProps<{
@@ -27,28 +27,28 @@ const props = withDefaults(
   },
 )
 
+const inactive = computed(() => props.disabled || props.loading)
+
 const defaultClasses = computed(() => {
   return [props.theme, props.variant]
 })
 </script>
 
 <template>
-  <a v-if="href" :href rel="noopener noreferrer" :class="defaultClasses">
+  <a v-if="href && !inactive" :href rel="noopener noreferrer" :class="defaultClasses">
     <icon v-if="icon" :icon />
     {{ title }}
   </a>
-  <router-link v-else-if="to" :to :class="defaultClasses">
+  <router-link v-else-if="to && !inactive" :to :class="defaultClasses">
     <icon v-if="icon" :icon />
     {{ title }}
   </router-link>
   <button
     v-else
-    :class="[
-      ...defaultClasses,
-      {
-        loading: loading ? 'loading' : undefined,
-      },
-    ]"
+    :type="href || to ? 'button' : type"
+    :disabled="inactive"
+    :aria-busy="loading || undefined"
+    :class="[...defaultClasses, { loading }]"
   >
     <icon v-if="icon" :icon />
     {{ title }}
