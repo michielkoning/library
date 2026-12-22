@@ -38,7 +38,7 @@ import AppPagination from '@/components/AppPagination/AppPagination.vue'
       </p>
     </app-dialog>
     <button commandfor="dialog" command="show-modal">Open Dialog</button>
-    <summary-details title="Hic eos, libero iste asperiores" style="margin-bottom: 1em">
+    <summary-details title="Hic eos, libero iste asperiores" class="summary">
       Lorem ipsum dolor sit amet consectetur, adipisicing elit. Hic eos, libero iste asperiores
       quisquam inventore? Hic quaerat id recusandae, esse cumque omnis officia, debitis amet
       obcaecati suscipit exercitationem nisi? Possimus!
@@ -105,6 +105,10 @@ import AppPagination from '@/components/AppPagination/AppPagination.vue'
 </template>
 
 <style lang="css" scoped>
+.summary {
+  margin-block-end: 1em;
+}
+
 .buttons {
   display: flex;
   gap: var(--spacing-2);
