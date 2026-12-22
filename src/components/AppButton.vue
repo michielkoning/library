@@ -43,6 +43,8 @@ const defaultClasses = computed(() => {
   </router-link>
   <button
     v-else
+    :disabled
+    :type
     :class="[
       ...defaultClasses,
       {
@@ -164,7 +166,7 @@ button {
     display: inline-block;
     inline-size: 0.75rem;
     block-size: 0.75rem;
-    content: '';
+    content: "";
     border: 2px solid var(--btn-spinner-bg);
     border-block-end-color: var(--btn-spinner-border);
     border-radius: 50%;
