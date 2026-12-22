@@ -1,11 +1,11 @@
 <script lang="ts" setup>
-import { useField } from 'vee-validate'
-import { toRefs } from 'vue'
+import type { ValidationField } from './field'
+import { flatErrors } from '@regle/core'
 import FormErrorMessage from './FormErrorMessage.vue'
 import CheckboxField from './CheckboxField.vue'
 
-const props = defineProps<{
-  // type: 'directors' | 'authors'
+defineProps<{
+  field: ValidationField<(string | number)[], Parameters<typeof flatErrors>[0]>
   name: string
   title: string
   options: {
@@ -13,12 +13,6 @@ const props = defineProps<{
     title: string
   }[]
 }>()
-
-const { name } = toRefs(props)
-
-// we don't provide any rules here because we are using form-level validation
-// https://vee-validate.logaretm.com/v4/guide/validation#form-level-validation
-const { errorMessage } = useField<string>(name)
 </script>
 
 <template>
@@ -29,11 +23,12 @@ const { errorMessage } = useField<string>(name)
         v-for="option in options"
         :key="option.value"
         :name
+        :field
         :title="option.title"
         :value="option.value"
       />
     </div>
-    <form-error-message :error-message="errorMessage" />
+    <form-error-message :error-message="flatErrors(field.$errors)[0]" />
   </fieldset>
 </template>
 

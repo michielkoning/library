@@ -22,6 +22,48 @@ import '@m11g/library/wdt.css'
 </template>
 ```
 
+## Migrate forms to Regle
+
+Install the validation packages in your app with `pnpm add @regle/core @regle/schemas zod`. Replace VeeValidate's `useForm` and `toTypedSchema` with `useRegleSchema` and pass the Zod schema directly. Remove the old packages once no other forms use them.
+
+Each field now needs a `field` prop pointing to its Regle state. Keep `name` for the native control. Use `autoDirty: false` so text errors appear on blur or change and update as you correct them. Choices update on change.
+
+`AppForm` now accepts an array of error messages. Its `submit-form` event still has no payload. Validate in the listener and use `result.data` only when `result.valid` is true.
+
+```vue
+<script setup lang="ts">
+import { AppForm, TextField } from '@m11g/library'
+import { flatErrors } from '@regle/core'
+import { useRegleSchema } from '@regle/schemas'
+import { computed, ref } from 'vue'
+import { z } from 'zod'
+
+const schema = z.object({ name: z.string().min(1, 'Enter your name') })
+const { r$ } = useRegleSchema({ name: '' }, schema, { autoDirty: false })
+const errors = computed(() => flatErrors(r$.$errors, { includePath: true }).map(issue => issue.message))
+const greeting = ref('')
+
+async function submit() {
+  const result = await r$.$validate()
+  if (result.valid) greeting.value = `Hello, ${result.data.name}`
+}
+</script>
+
+<template>
+  <AppForm
+    button-title="Submit"
+    :success-text="greeting"
+    :status="greeting ? 'success' : 'idle'"
+    :errors="errors"
+    toolname="greeting"
+    tooldescription="Greeting"
+    @submit-form="submit"
+  >
+    <TextField name="name" :field="r$.name" title="Name" toolparamdescription="Name" />
+  </AppForm>
+</template>
+```
+
 ## Run the demo locally
 
 Use Node.js 22.18 or later in the 22.x series, or Node.js 24.12 or later. From the repository root, run these commands with pnpm.

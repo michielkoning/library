@@ -1,11 +1,11 @@
 <script lang="ts" setup>
-import { useField } from 'vee-validate'
-import { toRefs, useId } from 'vue'
+import { useFieldValue, type ValidationField } from './field'
+import { useId } from 'vue'
 import FormField from './FormField.vue'
 import { Icon } from '@iconify/vue'
 
 const props = defineProps<{
-  // type: 'directors' | 'authors'
+  field: ValidationField<string | number>
   name: string
   title: string
   toolparamdescription: string
@@ -17,28 +17,18 @@ const props = defineProps<{
 
 const id = useId()
 
-const { name } = toRefs(props)
-
-// we don't provide any rules here because we are using form-level validation
-// https://vee-validate.logaretm.com/v4/guide/validation#form-level-validation
-const { value, handleChange, errorMessage } = useField<string>(name, undefined, {
-  validateOnValueUpdate: false,
-})
-
-const validationListeners = {
-  change: handleChange,
-}
+const valueModel = useFieldValue(() => props.field)
 </script>
 
 <template>
-  <form-field :id :title :error-message>
+  <form-field :id :title :error-message="field.$errors[0]">
     <select
       :id
-      :value
+      v-model="valueModel"
       :name
       :toolparamdescription
-      :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"
-      v-on="validationListeners"
+      :aria-invalid="field.$errors.length ? 'true' : 'false'"
+      @change="field.$touch()"
     >
       <button>
         <selectedcontent />

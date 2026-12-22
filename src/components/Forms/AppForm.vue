@@ -1,14 +1,13 @@
 <script lang="ts" setup>
-import type { FormErrors } from 'vee-validate'
 import AppButton from '@/components/AppButton.vue'
 import AppNotification from '@/components/AppNotification.vue'
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 
-const props = defineProps<{
+defineProps<{
   buttonTitle: string
   successText: string
   status: 'idle' | 'pending' | 'success' | 'error'
-  errors: FormErrors<Record<string, string>>
+  errors: string[]
   toolname: string
   tooldescription: string
 }>()
@@ -16,10 +15,6 @@ const props = defineProps<{
 const emit = defineEmits<{
   (event: 'submit-form'): void
 }>()
-
-const errorList = computed(() => {
-  return Object.values(props.errors)
-})
 
 const touched = ref(false)
 
@@ -35,12 +30,12 @@ const submit = () => {
     <slot />
     <div aria-live="assertive">
       <app-notification
-        v-if="errorList.length && touched"
+        v-if="errors.length && touched"
         variant="warning"
         title="Het formulier is niet correct ingevuld"
       >
         <ul>
-          <li v-for="error in errors" :key="error">
+          <li v-for="(error, index) in errors" :key="index">
             {{ error }}
           </li>
         </ul>

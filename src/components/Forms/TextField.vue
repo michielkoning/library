@@ -1,13 +1,14 @@
 <script lang="ts" setup>
-import { useField } from 'vee-validate'
-import { toRefs, useId, type InputTypeHTMLAttribute } from 'vue'
+import { updateText, type TextValidationField } from './field'
+import { useId, type InputTypeHTMLAttribute } from 'vue'
 import FormField from './FormField.vue'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     type?: InputTypeHTMLAttribute
     autocomplete?: AutoFillField
     title: string
+    field: TextValidationField
     name: string
     placeholder?: string
     toolparamdescription: string
@@ -20,33 +21,22 @@ const props = withDefaults(
 )
 
 const id = useId()
-const { name } = toRefs(props)
-
-// we don't provide any rules here because we are using form-level validation
-// https://vee-validate.logaretm.com/v4/guide/validation#form-level-validation
-const { value, handleBlur, handleChange, errorMessage } = useField<string>(name, undefined, {
-  validateOnValueUpdate: false,
-})
-
-const validationListeners = {
-  blur: (event: InputEvent) => handleBlur(event, true),
-  change: handleChange,
-  input: (event: InputEvent) => handleChange(event, !!errorMessage.value),
-}
 </script>
 
 <template>
-  <form-field :id :title :error-message>
+  <form-field :id :title :error-message="field.$errors[0]">
     <input
       :id
+      :value="field.$value"
       :name
       :type
       :autocomplete
-      :value
       :toolparamdescription
       :placeholder
-      :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"
-      v-on="validationListeners"
+      :aria-invalid="field.$errors.length ? 'true' : 'false'"
+      @input="updateText(field, $event)"
+      @blur="field.$touch()"
+      @change="updateText(field, $event)"
     />
   </form-field>
 </template>

@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-import { useField } from 'vee-validate'
-import { toRefs, useId } from 'vue'
+import { useFieldValue, type ValidationField } from './field'
+import { useId } from 'vue'
 import FormErrorMessage from './FormErrorMessage.vue'
 
 const props = defineProps<{
-  // type: 'directors' | 'authors'
+  field: ValidationField<string | number>
   name: string
   title: string
   options: {
@@ -15,15 +15,7 @@ const props = defineProps<{
 
 const id = useId()
 
-const { name } = toRefs(props)
-
-// we don't provide any rules here because we are using form-level validation
-// https://vee-validate.logaretm.com/v4/guide/validation#form-level-validation
-const { value, handleChange, errorMessage } = useField<string>(name)
-
-const validationListeners = {
-  change: handleChange,
-}
+const valueModel = useFieldValue(() => props.field)
 </script>
 
 <template>
@@ -33,18 +25,18 @@ const validationListeners = {
       <div v-for="(option, index) in options" :key="option.value" class="field">
         <input
           :id="`${id}-${index}`"
+          v-model="valueModel"
           type="radio"
-          :checked="value === option.value"
           :name
           :value="option.value"
-          v-on="validationListeners"
+          @change="field.$touch()"
         />
         <label :for="`${id}-${index}`">
           {{ option.title }}
         </label>
       </div>
     </div>
-    <form-error-message :error-message="errorMessage" />
+    <form-error-message :error-message="field.$errors[0]" />
   </fieldset>
 </template>
 
