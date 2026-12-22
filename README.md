@@ -43,3 +43,22 @@ Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scr
 | `pnpm format` | Formats files in `src/`. |
 
 Public component exports are defined in `src/index.ts`. Component source lives in `src/components/`, shared CSS and themes in `src/assets/css/`, and demo pages in `src/views/`.
+
+## Update the release toolchain
+
+Release CI uses exact versions in [the release workflow](.github/workflows/release.yml).
+To upgrade, set `node-version` under **Setup Node.js** and `version` under **Setup pnpm**
+to the latest stable releases compatible with the project's Node.js engine range.
+Skip prereleases and use full version numbers so each release uses the same tools.
+
+In a clean checkout, activate the chosen versions and verify that the first two
+commands print the versions in the workflow. The install and build must succeed
+without changing the lockfile.
+
+```sh
+node --version
+pnpm --version
+pnpm install --frozen-lockfile
+pnpm build
+git diff --exit-code -- pnpm-lock.yaml
+```
