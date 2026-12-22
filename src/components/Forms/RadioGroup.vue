@@ -14,6 +14,7 @@ const props = defineProps<{
 }>()
 
 const id = useId()
+const errorId = `${id}-error`
 
 const { name } = toRefs(props)
 
@@ -37,6 +38,8 @@ const validationListeners = {
           :checked="value === option.value"
           :name
           :value="option.value"
+          :aria-describedby="errorMessage ? errorId : undefined"
+          :aria-invalid="!!errorMessage"
           v-on="validationListeners"
         />
         <label :for="`${id}-${index}`">
@@ -44,7 +47,7 @@ const validationListeners = {
         </label>
       </div>
     </div>
-    <form-error-message :error-message="errorMessage" />
+    <form-error-message :id="errorId" :error-message />
   </fieldset>
 </template>
 

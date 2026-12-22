@@ -4,15 +4,21 @@ import { useField } from 'vee-validate'
 import { toRefs, useId } from 'vue'
 import FormField from '@/components/Forms/FormField.vue'
 
-const props = defineProps<{
+const props =  withDefaults(defineProps<{
   title: string
   name: string
   placeholder?: string
   autocomplete?: AutoFillField
   toolparamdescription: string
-}>()
+  labelSearch?: string
+}>(), {
+  placeholder: undefined,
+  autocomplete: undefined,
+  labelSearch: 'Search'
+})
 
 const id = useId()
+const errorId = `${id}-error`
 const { name } = toRefs(props)
 
 // we don't provide any rules here because we are using form-level validation
@@ -29,7 +35,7 @@ const validationListeners = {
 </script>
 
 <template>
-  <form-field :id :title :error-message>
+  <form-field :id :error-id :title :error-message>
     <div class="field">
       <input
         :id
@@ -39,10 +45,11 @@ const validationListeners = {
         :toolparamdescription
         :value
         :placeholder
+        :aria-describedby="errorMessage ? errorId : undefined"
         :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"
         v-on="validationListeners"
       />
-      <button type="submit">
+      <button type="submit" :aria-label="labelSearch">
         <icon icon="solar:minimalistic-magnifer-outline" />
       </button>
     </div>

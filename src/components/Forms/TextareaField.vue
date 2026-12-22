@@ -11,6 +11,7 @@ const props = defineProps<{
 }>()
 
 const id = useId()
+const errorId = `${id}-error`
 const { name } = toRefs(props)
 
 // we don't provide any rules here because we are using form-level validation
@@ -27,13 +28,14 @@ const validationListeners = {
 </script>
 
 <template>
-  <form-field :id :title :name :error-message>
+  <form-field :id :error-id :title :name :error-message>
     <textarea
       :id
       :value
       :name
       :placeholder
       :toolparamdescription
+      :aria-describedby="errorMessage ? errorId : undefined"
       :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"
       v-on="validationListeners"
     />

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useField } from 'vee-validate'
-import { toRefs } from 'vue'
+import { toRefs, useId } from 'vue'
 import FormErrorMessage from './FormErrorMessage.vue'
 import CheckboxField from './CheckboxField.vue'
 
@@ -14,6 +14,7 @@ const props = defineProps<{
   }[]
 }>()
 
+const errorId = `${useId()}-error`
 const { name } = toRefs(props)
 
 // we don't provide any rules here because we are using form-level validation
@@ -29,11 +30,12 @@ const { errorMessage } = useField<string>(name)
         v-for="option in options"
         :key="option.value"
         :name
+        :error-id="errorMessage ? errorId : undefined"
         :title="option.title"
         :value="option.value"
       />
     </div>
-    <form-error-message :error-message="errorMessage" />
+    <form-error-message :id="errorId" :error-message />
   </fieldset>
 </template>
 

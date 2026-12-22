@@ -4,6 +4,7 @@ import FormErrorMessage from './FormErrorMessage.vue'
 defineProps<{
   id: string
   title: string
+  errorId?: string
   errorMessage?: string
 }>()
 </script>
@@ -14,7 +15,7 @@ defineProps<{
       {{ title }}
     </label>
     <slot />
-    <form-error-message :error-message="errorMessage" class="error-message" />
+    <form-error-message :id="errorId" :error-message class="error-message" />
   </div>
 </template>
 

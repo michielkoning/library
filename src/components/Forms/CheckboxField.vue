@@ -4,6 +4,7 @@ import { toRefs, useId } from 'vue'
 
 const props = defineProps<{
   name: string
+  errorId?: string
   value: string | number
   title: string
 }>()
@@ -26,7 +27,16 @@ const validationListeners = {
 
 <template>
   <div class="field">
-    <input :id type="checkbox" :checked :name :value="value" v-on="validationListeners" />
+    <input
+      :id
+      type="checkbox"
+      :checked
+      :name
+      :value="value"
+      :aria-describedby="errorId"
+      :aria-invalid="!!errorId"
+      v-on="validationListeners"
+    />
     <label :for="id">
       {{ title }}
     </label>

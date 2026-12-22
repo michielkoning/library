@@ -16,6 +16,7 @@ const props = defineProps<{
 }>()
 
 const id = useId()
+const errorId = `${id}-error`
 
 const { name } = toRefs(props)
 
@@ -31,12 +32,13 @@ const validationListeners = {
 </script>
 
 <template>
-  <form-field :id :title :error-message>
+  <form-field :id :error-id :title :error-message>
     <select
       :id
       :value
       :name
       :toolparamdescription
+      :aria-describedby="errorMessage ? errorId : undefined"
       :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"
       v-on="validationListeners"
     >
