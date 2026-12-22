@@ -2,6 +2,8 @@
 
 A Vue 3 component library for building interfaces with shared styles and theme tokens. It includes buttons, dialogs, popovers, notifications, navigation components, carousels, and form controls. The components are written in TypeScript. The repository also includes a Vite demo app for trying components and inspecting the color palette.
 
+See [browser support and compatibility checks](BROWSER-SUPPORT.md) for native CSS and HTML features.
+
 ## Use in a Vue app
 
 ```sh
