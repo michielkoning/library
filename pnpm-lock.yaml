@@ -14,9 +14,6 @@ importers:
       vee-validate:
         specifier: ^4.15.1
         version: 4.15.1(vue@3.5.48(typescript@6.0.3))
-      vue:
-        specifier: ^3.5.48
-        version: 3.5.48(typescript@6.0.3)
       vue-router:
         specifier: ^5.7.6
         version: 5.7.6(@vue/compiler-sfc@3.5.48)(rolldown@1.5.1)(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sugarss@5.0.2(postcss@8.5.35)))(vue@3.5.48(typescript@6.0.3))
@@ -132,6 +129,9 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(jsdom@28.1.0(supports-color@10.2.2))(vite@8.4.4(@types/node@26.6.12)(jiti@2.7.0)(sugarss@5.0.2(postcss@8.5.35)))
+      vue:
+        specifier: ^3.5.48
+        version: 3.5.48(typescript@6.0.3)
       vue-eslint-parser:
         specifier: ^10.5.1
         version: 10.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)

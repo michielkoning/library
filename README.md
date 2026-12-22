@@ -4,6 +4,8 @@ A Vue 3 component library for building interfaces with shared styles and theme t
 
 ## Use in a Vue app
 
+The library supports ES modules only. Replace CommonJS `require()` calls with named imports. Your app must provide Vue `^3.5.48` as a peer dependency. Both CSS import paths remain unchanged.
+
 ```sh
 pnpm add @m11g/library
 ```

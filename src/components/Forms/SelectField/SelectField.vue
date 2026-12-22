@@ -80,7 +80,7 @@ select {
     display: block;
     inline-size: 1em;
     aspect-ratio: 1.348;
-    content: "";
+    content: '';
     background: currentcolor;
     clip-path: var(--check);
     fill: currentcolor;
@@ -96,9 +96,9 @@ select {
     }
   }
 
-  &[value=""] {
+  &[value=''] {
     &::before {
-      content: "-";
+      content: '-';
       opacity: 0;
     }
   }

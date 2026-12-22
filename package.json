@@ -8,13 +8,14 @@
   "repository": {
     "url": "https://github.com/michielkoning/library.git"
   },
-  "main": "./dist/library.umd.cjs",
+  "main": "./dist/library.js",
   "module": "./dist/library.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": ["**/*.css"],
   "exports": {
     ".": {
-      "import": "./dist/library.js",
-      "require": "./dist/library.umd.cjs",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/library.js"
     },
     "./style.css": "./dist/index.css",
     "./wdt.css": "./dist/wdt.css"
@@ -37,9 +38,11 @@
   "dependencies": {
     "@vee-validate/zod": "^4.15.1",
     "vee-validate": "^4.15.1",
-    "vue": "^3.5.48",
     "vue-router": "^5.7.6",
     "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@iconify/vue": "^5.0.6",
@@ -78,6 +81,7 @@
     "vite": "^8.4.4",
     "vite-plugin-vue-devtools": "^8.2.1",
     "vitest": "^5.1.2",
+    "vue": "^3.5.48",
     "vue-eslint-parser": "^10.5.1",
     "vue-tsc": "^3.4.3"
   },
