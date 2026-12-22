@@ -1,41 +1,31 @@
 <script lang="ts" setup>
-import { useField } from 'vee-validate'
-import { toRefs, useId } from 'vue'
+import { updateText, type TextValidationField } from './field'
+import { useId } from 'vue'
 import FormField from './FormField.vue'
 
-const props = defineProps<{
+defineProps<{
   title: string
+  field: TextValidationField
   name: string
   placeholder?: string
   toolparamdescription: string
 }>()
 
 const id = useId()
-const { name } = toRefs(props)
-
-// we don't provide any rules here because we are using form-level validation
-// https://vee-validate.logaretm.com/v4/guide/validation#form-level-validation
-const { value, handleBlur, handleChange, errorMessage } = useField<string>(name, undefined, {
-  validateOnValueUpdate: false,
-})
-
-const validationListeners = {
-  blur: (event: InputEvent) => handleBlur(event, true),
-  change: handleChange,
-  input: (event: InputEvent) => handleChange(event, !!errorMessage.value),
-}
 </script>
 
 <template>
-  <form-field :id :title :name :error-message>
+  <form-field :id :title :error-message="field.$errors[0]">
     <textarea
       :id
-      :value
+      :value="field.$value"
       :name
       :placeholder
       :toolparamdescription
-      :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"
-      v-on="validationListeners"
+      :aria-invalid="field.$errors.length ? 'true' : 'false'"
+      @input="updateText(field, $event)"
+      @blur="field.$touch()"
+      @change="updateText(field, $event)"
     />
   </form-field>
 </template>

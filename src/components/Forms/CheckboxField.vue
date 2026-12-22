@@ -1,8 +1,9 @@
 <script lang="ts" setup>
-import { useField } from 'vee-validate'
-import { toRefs, useId } from 'vue'
+import { useFieldValue, type ValidationField } from './field'
+import { useId } from 'vue'
 
 const props = defineProps<{
+  field: ValidationField<(string | number)[], unknown>
   name: string
   value: string | number
   title: string
@@ -10,23 +11,12 @@ const props = defineProps<{
 
 const id = useId()
 
-const { name } = toRefs(props)
-
-// we don't provide any rules here because we are using form-level validation
-// https://vee-validate.logaretm.com/v4/guide/validation#form-level-validation
-const { checked, handleChange } = useField(name, undefined, {
-  type: 'checkbox',
-  checkedValue: props.value,
-})
-
-const validationListeners = {
-  change: handleChange,
-}
+const valueModel = useFieldValue(() => props.field)
 </script>
 
 <template>
   <div class="field">
-    <input :id type="checkbox" :checked :name :value="value" v-on="validationListeners" />
+    <input :id v-model="valueModel" type="checkbox" :name :value="value" @change="field.$touch()" />
     <label :for="id">
       {{ title }}
     </label>

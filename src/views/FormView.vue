@@ -5,56 +5,45 @@ import FormFieldset from '@/components/Forms/FormFieldset.vue'
 import SelectField from '@/components/Forms/SelectField.vue'
 import TextareaField from '@/components/Forms/TextareaField.vue'
 import TextField from '@/components/Forms/TextField.vue'
-import { z } from 'zod'
-import { toTypedSchema } from '@vee-validate/zod'
-import { useForm } from 'vee-validate'
-import { ref, type Ref } from 'vue'
+import type { z } from 'zod'
+import { schema } from './formSchema'
+import { flatErrors } from '@regle/core'
+import { useRegleSchema } from '@regle/schemas'
+import { computed, ref, type Ref } from 'vue'
 import RadioGroup from '@/components/Forms/RadioGroup.vue'
 import SearchField from '@/components/Forms/SearchField.vue'
 import CheckboxGroup from '@/components/Forms/CheckboxGroup.vue'
 
-const { handleSubmit, errors, values } = useForm({
-  name: 'form',
-  validationSchema: toTypedSchema(
-    z.object({
-      search: z.string(),
-      name: z.string().min(1, 'Het veld naam is verplicht'),
-      comment: z.string(),
-      email: z.email({
-        error: 'Het veld email is niet correct',
-      }),
-      select: z.enum(['option 1', 'option 2', 'option 3', '']).refine((val) => val !== '', {
-        error: 'Het veld select is verplicht',
-      }),
-      radio: z.enum(['option 1', 'option 2', 'option 3', '']).refine((val) => val !== '', {
-        error: 'Het veld radio is verplicht',
-      }),
-      checkboxes: z
-        .array(z.enum(['option 1', 'option 2', 'option 3', '']))
-        .refine((val) => val.length, {
-          error: 'Het veld checkboxes is verplicht',
-        }),
-    }),
-  ),
-  initialValues: {
-    search: '',
-    name: '',
-    comment: '',
-    select: '',
-    email: '',
-    radio: 'option 2',
-    checkboxes: ['option 1'],
-  },
+type FormValues = z.infer<typeof schema>
+const values = ref<z.input<typeof schema>>({
+  search: '',
+  name: '',
+  comment: '',
+  select: '',
+  email: '',
+  radio: 'option 2',
+  checkboxes: ['option 1'],
 })
+const { r$ } = useRegleSchema(values, schema, { autoDirty: false })
+const errors = computed(() =>
+  flatErrors(r$.$errors, { includePath: true }).map((issue) => issue.message),
+)
+const submitted = ref<FormValues>()
 
 const status: Ref<'idle' | 'pending' | 'success' | 'error'> = ref('idle')
 
-const submit = handleSubmit(() => {
+async function submit() {
+  const result = await r$.$validate()
+  if (result.valid) onValid(result.data)
+}
+
+function onValid(data: FormValues) {
+  submitted.value = { ...data, checkboxes: [...data.checkboxes] }
   status.value = 'pending'
   setTimeout(() => {
     status.value = 'success'
   }, 2000)
-})
+}
 </script>
 
 <template>
@@ -69,10 +58,23 @@ const submit = handleSubmit(() => {
       @submit-form="submit"
     >
       <form-fieldset title="Adres" :columns="3">
-        <search-field toolparamdescription="Search" name="search" title="Zoeken" class="search" />
-        <text-field name="name" title="Name" toolparamdescription="Name" autocomplete="name" />
+        <search-field
+          toolparamdescription="Search"
+          name="search"
+          :field="r$.search"
+          title="Zoeken"
+          class="search"
+        />
+        <text-field
+          name="name"
+          :field="r$.name"
+          title="Name"
+          toolparamdescription="Name"
+          autocomplete="name"
+        />
         <text-field
           name="email"
+          :field="r$.email"
           title="Email"
           toolparamdescription="Email"
           type="email"
@@ -95,11 +97,13 @@ const submit = handleSubmit(() => {
             },
           ]"
           name="select"
+          :field="r$.select"
           title="Opties"
         />
         <textarea-field
           toolparamdescription="Comment"
           name="comment"
+          :field="r$.comment"
           title="Reactie"
           class="comment"
         />
@@ -121,6 +125,7 @@ const submit = handleSubmit(() => {
           },
         ]"
         name="radio"
+        :field="r$.radio"
         title="Radio opties"
       />
       <checkbox-group
@@ -140,10 +145,11 @@ const submit = handleSubmit(() => {
           },
         ]"
         name="checkboxes"
+        :field="r$.checkboxes"
         title="Checkboxes"
       />
     </app-form>
-    <pre>{{ values }}</pre>
+    <pre>{{ status === 'success' ? submitted : values }}</pre>
   </center-wrapper>
 </template>
 
