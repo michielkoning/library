@@ -24,6 +24,21 @@ import '@m11g/library/wdt.css'
 </template>
 ```
 
+## Browser support
+
+Use current versions of Chrome, Edge, Firefox or Safari, including Chrome and Firefox on Android and Safari on iOS. [PostCSS](./postcss.config.ts) targets [Baseline Newly Available](https://web.dev/baseline) with the Browserslist query `baseline newly available`. This target moves as browsers release new versions. [Vite](./vite.config.ts) emits ES modules targeting `esnext`.
+
+The library relies on native browser features and does not install global polyfills. The build targets alone do not guarantee that every component feature works in each browser. Check the following interactions in your supported browsers, especially if you support older versions.
+
+| Component | Browser features and limitations |
+| --- | --- |
+| AppDialog | The demo opener and built-in close button require `commandfor` and `command`. Backdrop dismissal depends on `closedby="any"`. |
+| AppPopover | Click activation uses `popovertarget`. Check `popover="hint"` for dismissal behavior, `interestfor` for hover previews and CSS anchor positioning for placement. |
+| AppTabs | Keyboard navigation uses Vue. The moving selection indicator requires CSS anchor positioning. |
+| AppCarousel | The list scrolls horizontally with CSS scroll snapping. Arrow buttons and slide markers require `::scroll-button()` and `::scroll-marker`. |
+| ScrollSpy | Section links use standard URL fragments. Automatic highlighting depends on `scroll-target-group` and `:target-current`. |
+| SelectField | The native select provides the options. Custom picker styling depends on `appearance: base-select` and `::picker(select)`. |
+
 ## Run the demo locally
 
 Use Node.js 22.18 or later in the 22.x series, or Node.js 24.12 or later. From the repository root, run these commands with pnpm.

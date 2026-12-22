@@ -13,8 +13,10 @@ const currentPage = computed(() => (route.query.page ? Number(route.query.page) 
 
 <template>
   <div v-if="totalPages > 1" class="paging">
+    <!-- RouterLink ignores query changes when deciding which links are current. -->
     <router-link
       v-if="currentPage > 1"
+      :aria-current="undefined"
       :to="{
         query: {
           ...route.query,
@@ -28,6 +30,7 @@ const currentPage = computed(() => (route.query.page ? Number(route.query.page) 
     <ul>
       <li v-for="page in totalPages" :key="page" :class="{ current: page === currentPage }">
         <router-link
+          :aria-current="page === currentPage ? 'page' : undefined"
           :to="{
             query: {
               ...route.query,
@@ -41,6 +44,7 @@ const currentPage = computed(() => (route.query.page ? Number(route.query.page) 
     </ul>
     <router-link
       v-if="currentPage < totalPages"
+      :aria-current="undefined"
       :to="{
         query: {
           ...route.query,
