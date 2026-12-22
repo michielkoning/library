@@ -24,6 +24,10 @@ const errorList = computed(() => {
 const touched = ref(false)
 
 const submit = () => {
+  if (props.status === 'pending') {
+    return
+  }
+
   touched.value = true
   emit('submit-form')
 }
