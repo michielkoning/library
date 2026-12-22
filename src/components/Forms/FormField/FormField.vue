@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import FormErrorMessage from './FormErrorMessage.vue'
+import FormErrorMessage from '../FormErrorMessage/FormErrorMessage.vue'
 
 defineProps<{
   id: string

@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import SummaryDetails from '@/components/SummaryDetails.vue'
-import CenterWrapper from '@/components/CenterWrapper.vue'
-import AppNotification from '@/components/AppNotification.vue'
-import AppTabs from '@/components/AppTabs.vue'
-import AppDialog from '@/components/AppDialog.vue'
-import AppBreadcrumb from '@/components/AppBreadcrumb.vue'
-import AppPopover from '@/components/AppPopover.vue'
+import SummaryDetails from '@/components/SummaryDetails/SummaryDetails.vue'
+import CenterWrapper from '@/components/CenterWrapper/CenterWrapper.vue'
+import AppNotification from '@/components/AppNotification/AppNotification.vue'
+import AppTabs from '@/components/AppTabs/AppTabs.vue'
+import AppDialog from '@/components/AppDialog/AppDialog.vue'
+import AppBreadcrumb from '@/components/AppBreadcrumb/AppBreadcrumb.vue'
+import AppPopover from '@/components/AppPopover/AppPopover.vue'
 import { Icon } from '@iconify/vue'
-import AppButton from '@/components/AppButton.vue'
-import AppPagination from '@/components/AppPagination.vue'
+import AppButton from '@/components/AppButton/AppButton.vue'
+import AppPagination from '@/components/AppPagination/AppPagination.vue'
 </script>
 
 <template>

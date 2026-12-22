@@ -2,7 +2,7 @@
 import { Icon } from '@iconify/vue'
 import { useField } from 'vee-validate'
 import { toRefs, useId } from 'vue'
-import FormField from '@/components/Forms/FormField.vue'
+import FormField from '@/components/Forms/FormField/FormField.vue'
 
 const props =  withDefaults(defineProps<{
   title: string

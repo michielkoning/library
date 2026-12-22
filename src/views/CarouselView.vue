@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import AppCarousel from '@/components/AppCarousel.vue'
-import CenterWrapper from '@/components/CenterWrapper.vue'
+import AppCarousel from '@/components/AppCarousel/AppCarousel.vue'
+import CenterWrapper from '@/components/CenterWrapper/CenterWrapper.vue'
 
 const entries = [
   'https://images.pexels.com/photos/8081419/pexels-photo-8081419.jpeg',

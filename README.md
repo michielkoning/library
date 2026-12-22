@@ -37,9 +37,14 @@ Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scr
 
 | Command | What it does |
 | --- | --- |
+| `pnpm test` | Runs the Vitest suite once. |
+| `pnpm test:coverage` | Reports coverage for every Vue component under `src/components/`, including untested files. Open `coverage/index.html` to inspect uncovered lines. |
+| `pnpm test:watch` | Reruns affected tests as files change. |
 | `pnpm type-check` | Checks Vue and TypeScript types. |
 | `pnpm build` | Runs type checking and builds the library into `dist/`. |
 | `pnpm lint` | Runs Oxlint, ESLint, and Stylelint with automatic fixes enabled. |
 | `pnpm format` | Formats files in `src/`. |
+
+Component tests use Vue Test Utils and jsdom. Keep each component and its test together, for example `src/components/AppButton/AppButton.vue` and `src/components/AppButton/AppButton.test.ts`. Run a single component's tests with `pnpm test AppButton`.
 
 Public component exports are defined in `src/index.ts`. Component source lives in `src/components/`, shared CSS and themes in `src/assets/css/`, and demo pages in `src/views/`.

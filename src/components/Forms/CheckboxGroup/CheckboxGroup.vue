@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import { useField } from 'vee-validate'
 import { toRefs, useId } from 'vue'
-import FormErrorMessage from './FormErrorMessage.vue'
-import CheckboxField from './CheckboxField.vue'
+import FormErrorMessage from '../FormErrorMessage/FormErrorMessage.vue'
+import CheckboxField from '../CheckboxField/CheckboxField.vue'
 
 const props = defineProps<{
   // type: 'directors' | 'authors'

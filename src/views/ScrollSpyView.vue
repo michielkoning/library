@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import CenterWrapper from '@/components/CenterWrapper.vue'
-import ScrollSpy from '@/components/ScrollSpy.vue'
+import CenterWrapper from '@/components/CenterWrapper/CenterWrapper.vue'
+import ScrollSpy from '@/components/ScrollSpy/ScrollSpy.vue'
 
 const pages = [
   {

@@ -1,23 +1,14 @@
 <script lang="ts" setup>
 import { useField } from 'vee-validate'
-import { toRefs, useId, type InputTypeHTMLAttribute } from 'vue'
-import FormField from './FormField.vue'
+import { toRefs, useId } from 'vue'
+import FormField from '../FormField/FormField.vue'
 
-const props = withDefaults(
-  defineProps<{
-    type?: InputTypeHTMLAttribute
-    autocomplete?: AutoFillField
-    title: string
-    name: string
-    placeholder?: string
-    toolparamdescription: string
-  }>(),
-  {
-    autocomplete: undefined,
-    type: 'text',
-    placeholder: undefined,
-  },
-)
+const props = defineProps<{
+  title: string
+  name: string
+  placeholder?: string
+  toolparamdescription: string
+}>()
 
 const id = useId()
 const errorId = `${id}-error`
@@ -37,15 +28,13 @@ const validationListeners = {
 </script>
 
 <template>
-  <form-field :id :error-id :title :error-message>
-    <input
+  <form-field :id :error-id :title :name :error-message>
+    <textarea
       :id
-      :name
-      :type
-      :autocomplete
       :value
-      :toolparamdescription
+      :name
       :placeholder
+      :toolparamdescription
       :aria-describedby="errorMessage ? errorId : undefined"
       :aria-invalid="errorMessage !== undefined ? 'true' : 'false'"
       v-on="validationListeners"

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useField } from 'vee-validate'
 import { toRefs, useId } from 'vue'
-import FormErrorMessage from './FormErrorMessage.vue'
+import FormErrorMessage from '../FormErrorMessage/FormErrorMessage.vue'
 
 const props = defineProps<{
   // type: 'directors' | 'authors'

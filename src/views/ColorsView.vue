@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import AppButton from '@/components/AppButton.vue'
-import CenterWrapper from '@/components/CenterWrapper.vue'
+import AppButton from '@/components/AppButton/AppButton.vue'
+import CenterWrapper from '@/components/CenterWrapper/CenterWrapper.vue'
 
 const tokens = ['contrast', 'fg', 'subtle', 'muted', 'emphasized', 'solid', 'focus-ring', 'border']
 const palette = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
-import CenterWrapper from './components/CenterWrapper.vue'
+import CenterWrapper from './components/CenterWrapper/CenterWrapper.vue'
 </script>
 
 <template>

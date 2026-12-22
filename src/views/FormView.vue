@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import CenterWrapper from '@/components/CenterWrapper.vue'
-import AppForm from '@/components/Forms/AppForm.vue'
-import FormFieldset from '@/components/Forms/FormFieldset.vue'
-import SelectField from '@/components/Forms/SelectField.vue'
-import TextareaField from '@/components/Forms/TextareaField.vue'
-import TextField from '@/components/Forms/TextField.vue'
+import CenterWrapper from '@/components/CenterWrapper/CenterWrapper.vue'
+import AppForm from '@/components/Forms/AppForm/AppForm.vue'
+import FormFieldset from '@/components/Forms/FormFieldset/FormFieldset.vue'
+import SelectField from '@/components/Forms/SelectField/SelectField.vue'
+import TextareaField from '@/components/Forms/TextareaField/TextareaField.vue'
+import TextField from '@/components/Forms/TextField/TextField.vue'
 import { z } from 'zod'
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 import { ref, type Ref } from 'vue'
-import RadioGroup from '@/components/Forms/RadioGroup.vue'
-import SearchField from '@/components/Forms/SearchField.vue'
-import CheckboxGroup from '@/components/Forms/CheckboxGroup.vue'
+import RadioGroup from '@/components/Forms/RadioGroup/RadioGroup.vue'
+import SearchField from '@/components/Forms/SearchField/SearchField.vue'
+import CheckboxGroup from '@/components/Forms/CheckboxGroup/CheckboxGroup.vue'
 
 const { handleSubmit, errors, values } = useForm({
   name: 'form',

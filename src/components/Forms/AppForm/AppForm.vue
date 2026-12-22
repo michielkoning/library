@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { FormErrors } from 'vee-validate'
-import AppButton from '@/components/AppButton.vue'
-import AppNotification from '@/components/AppNotification.vue'
+import AppButton from '@/components/AppButton/AppButton.vue'
+import AppNotification from '@/components/AppNotification/AppNotification.vue'
 import { computed, ref } from 'vue'
 
 const props = defineProps<{

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useField } from 'vee-validate'
 import { toRefs, useId } from 'vue'
-import FormField from './FormField.vue'
+import FormField from '../FormField/FormField.vue'
 import { Icon } from '@iconify/vue'
 
 const props = defineProps<{
