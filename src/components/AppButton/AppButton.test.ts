@@ -5,8 +5,10 @@ import AppButton from './AppButton.vue'
 enableAutoUnmount(afterEach)
 
 describe('AppButton', () => {
+  const global = { stubs: { RouterLink: RouterLinkStub } }
+
   it('defaults to a button that does not submit a form', () => {
-    const wrapper = mount(AppButton, { props: { title: 'Preview' } })
+    const wrapper = mount(AppButton, { global, props: { title: 'Preview' } })
     const button = wrapper.get('button')
 
     expect(button.text()).toBe('Preview')
@@ -16,6 +18,7 @@ describe('AppButton', () => {
   it('blocks clicks until the button is enabled', async () => {
     const onClick = vi.fn()
     const wrapper = mount(AppButton, {
+      global,
       props: { title: 'Save', disabled: true },
       attrs: { onClick },
     })
@@ -29,15 +32,15 @@ describe('AppButton', () => {
   })
 
   it('renders a link for an href', () => {
-    const wrapper = mount(AppButton, { props: { title: 'About', href: '/about' } })
+    const wrapper = mount(AppButton, { global, props: { title: 'About', href: '/about' } })
 
     expect(wrapper.get('a').attributes('href')).toBe('/about')
   })
 
   it('passes a named destination to Vue Router', () => {
     const wrapper = mount(AppButton, {
+      global,
       props: { title: 'Home', to: { name: 'home' } },
-      global: { stubs: { RouterLink: RouterLinkStub } },
     })
 
     expect(wrapper.getComponent(RouterLinkStub).props('to')).toEqual({ name: 'home' })

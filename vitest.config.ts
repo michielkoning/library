@@ -6,6 +6,7 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: 'jsdom',
+      pool: 'vmThreads',
       coverage: {
         provider: 'v8',
         include: ['src/components/**/*.vue'],
