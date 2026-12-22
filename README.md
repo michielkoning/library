@@ -22,6 +22,11 @@ import '@m11g/library/wdt.css'
 </template>
 ```
 
+`AppButton` defaults to `type="button"`. Set `type="submit"` to submit a form.
+Both `disabled` and `loading` prevent activation. While either is set, links
+render as disabled buttons without a navigation target. Loading also displays
+a spinner and sets `aria-busy`.
+
 ## Run the demo locally
 
 Use Node.js 22.18 or later in the 22.x series, or Node.js 24.12 or later. From the repository root, run these commands with pnpm.
