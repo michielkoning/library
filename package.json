@@ -1,6 +1,6 @@
 {
   "name": "@m11g/library",
-  "version": "0.0.47",
+  "version": "0.0.48",
   "type": "module",
   "files": [
     "dist"
@@ -37,30 +37,30 @@
   "dependencies": {
     "@vee-validate/zod": "^4.15.1",
     "vee-validate": "^4.15.1",
-    "vue": "^3.5.47",
-    "vue-router": "^5.6.1",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@iconify/vue": "^5.0.6",
     "@stylistic/stylelint-config": "^5.0.0",
     "@tsconfig/node24": "^24.0.6",
-    "@types/node": "^26.6.11",
-    "@vitejs/plugin-vue": "^6.1.1",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/eslint-config-typescript": "^14.9.0",
-    "@vue/language-core": "^3.4.0",
+    "@vue/language-core": "^3.4.3",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-oxlint": "~1.87.0",
-    "eslint-plugin-vue": "~10.11.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-oxlint": "~1.98.0",
+    "eslint-plugin-vue": "~10.13.0",
     "jiti": "^2.7.0",
     "jsdom": "^28.1.0",
     "npm-run-all2": "^9.1.0",
-    "oxfmt": "^0.72.0",
-    "oxlint": "~1.87.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "~1.98.0",
     "postcss-custom-media-generator": "^1.1.0",
     "postcss-html": "^2.0.1",
     "postcss-import": "^17.0.1",
@@ -75,11 +75,11 @@
     "stylelint-use-logical": "^2.1.3",
     "typescript": "~6.0.3",
     "unplugin-dts": "^1.1.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.4",
     "vite-plugin-vue-devtools": "^8.2.1",
     "vitest": "^5.1.2",
     "vue-eslint-parser": "^10.5.1",
-    "vue-tsc": "^3.4.0"
+    "vue-tsc": "^3.4.3"
   },
   "engines": {
     "node": "^22.18.0 || >=24.12.0"
