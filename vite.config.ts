@@ -12,13 +12,7 @@ export default defineConfig({
       processor: "vue",
       tsconfigPath: "./tsconfig.app.json",
     }),
-    vue({
-      template: {
-        compilerOptions: {
-          isCustomElement: (tag) => ["selectedcontent"].includes(tag),
-        },
-      },
-    }),
+    vue(),
     vueDevTools(),
   ],
   build: {
@@ -33,6 +27,8 @@ export default defineConfig({
       fileName: "library",
     },
     cssCodeSplit: true,
+    // Lightning CSS warns on ::scroll-button, ::scroll-marker(-group) and :target-current.
+    cssMinify: "esbuild",
     rolldownOptions: {
       // make sure to externalize deps that shouldn't be bundled
       // into your library

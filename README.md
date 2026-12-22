@@ -42,9 +42,42 @@ Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scr
 | `pnpm test:watch` | Reruns affected tests as files change. |
 | `pnpm type-check` | Checks Vue and TypeScript types. |
 | `pnpm build` | Runs type checking and builds the library into `dist/`. |
-| `pnpm lint` | Runs Oxlint, ESLint, and Stylelint with automatic fixes enabled. |
-| `pnpm format` | Formats files in `src/`. |
+| `pnpm lint` | Applies Oxlint, ESLint, and Stylelint fixes, then runs `pnpm format`. |
+| `pnpm format` | Formats files in `src/` with Oxfmt. |
 
-Component tests use Vue Test Utils and jsdom. Keep each component and its test together, for example `src/components/AppButton/AppButton.vue` and `src/components/AppButton/AppButton.test.ts`. Run a single component's tests with `pnpm test AppButton`.
+## Adding and testing components
 
-Public component exports are defined in `src/index.ts`. Component source lives in `src/components/`, shared CSS and themes in `src/assets/css/`, and demo pages in `src/views/`.
+Give each component its own folder and keep its Vitest file beside it. Form components follow the same convention under `Forms/`.
+
+```text
+src/components/
+├── AppButton/
+│   ├── AppButton.vue
+│   └── AppButton.test.ts
+└── Forms/
+    └── TextField/
+        ├── TextField.vue
+        └── TextField.test.ts
+```
+
+Export public components from [src/index.ts](src/index.ts). Shared styles and themes live in [src/assets/css/](src/assets/css/) and demo pages in [src/views/](src/views/).
+
+Run `pnpm test AppButton` while working on [AppButton](src/components/AppButton/AppButton.test.ts). Tests use Vue Test Utils and jsdom. Check behavior such as keyboard navigation, disabled states, and emitted events. Use the demo in a browser to verify layout and native browser interactions that jsdom cannot reproduce.
+
+`pnpm test:coverage` generates a V8 report for every component, including files that no test imports. Open `coverage/index.html` to inspect missed branches, or read `coverage/coverage-summary.json` for per-file totals. A component can execute every line while still missing a branch, such as a disabled state.
+
+## Before pushing to main
+
+**A push or merge to `main` can publish a patch release, including a documentation-only change.** The [Release workflow](.github/workflows/release.yml) runs these checks before it bumps the version, publishes to npm, pushes the version commit and tag, and creates a GitHub release.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+pnpm lint
+pnpm build
+git status --short
+```
+
+Review and commit any intended formatting fixes before pushing. If lint changes files in CI, `pnpm publish` can fail with `ERR_PNPM_GIT_UNCLEAN` even when tests, lint, and build pass. After committing, rerun `pnpm lint` and confirm `git status --short` is empty.
+
+Check the [Release run](https://github.com/michielkoning/library/actions/workflows/release.yml) for your commit. The automated version commit includes `[skip ci]` to prevent another release. If publication succeeds but `npm view @m11g/library version --prefer-online` still reports the previous version, allow time for registry updates before checking again.
