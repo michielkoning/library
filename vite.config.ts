@@ -4,15 +4,22 @@ import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
 import { resolve } from "path";
 import dts from "unplugin-dts/vite";
+import { filterKnownWarnings } from "./vite-plugin-filter-warnings.ts";
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [
+    filterKnownWarnings,
     dts({
       processor: "vue",
       tsconfigPath: "./tsconfig.app.json",
     }),
-    vue(),
+    vue({
+      template: {
+        compilerOptions: {
+          isCustomElement: (tag) => tag === "selectedcontent",
+        },
+      },
+    }),
     vueDevTools(),
   ],
   build: {
@@ -27,8 +34,6 @@ export default defineConfig({
       fileName: "library",
     },
     cssCodeSplit: true,
-    // Lightning CSS warns on ::scroll-button, ::scroll-marker(-group) and :target-current.
-    cssMinify: "esbuild",
     rolldownOptions: {
       // make sure to externalize deps that shouldn't be bundled
       // into your library

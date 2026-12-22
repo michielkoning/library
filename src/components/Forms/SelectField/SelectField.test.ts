@@ -16,6 +16,9 @@ it('pairs option titles with submitted values', async () => {
     },
     global: { stubs: { Icon: true } },
   })
-  await wrapper.get('select').setValue('blue')
+  const select = wrapper.get('select')
+  expect(select.find(':scope > button:first-child > selectedcontent').exists()).toBe(true)
+  await select.setValue('blue')
+  expect(select.element.value).toBe('blue')
   expect(wrapper.get('option:checked').text()).toBe('Blue')
 })
