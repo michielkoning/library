@@ -92,82 +92,80 @@ const total = computed(() => {
   </div>
 </template>
 
-<style lang="css">
-@scope (.tabs) {
-  :scope {
-    margin-block-end: var(--spacing-4);
-    container-type: inline-size;
+<style lang="css" scoped>
+.tabs {
+  margin-block-end: var(--spacing-4);
+  container-type: inline-size;
+  transition:
+    height var(--transition),
+    content-visibility var(--transition) allow-discrete;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(v-bind(total), 1fr);
+  padding: 0;
+  margin: 0;
+  margin-block-end: var(--spacing-4);
+  list-style: none outside;
+  background-color: var(--color-panel-bg);
+  border-block-end: 2px solid var(--color-primary-emphasized);
+
+  &::before {
+    position: absolute;
+    inset-block-end: anchor(bottom);
+    inset-inline-start: anchor(left);
+    display: block;
+    /* stylelint-disable-next-line declaration-property-value-no-unknown */
+    inline-size: anchor-size(inline);
+    /* stylelint-disable-next-line declaration-property-value-no-unknown */
+    block-size: anchor-size(block);
+    position-anchor: v-bind(anchor);
+    content: "";
+    background: var(--color-primary-solid);
     transition:
-      height var(--transition),
-      content-visibility var(--transition) allow-discrete;
+      left var(--transition),
+      width var(--transition);
+  }
+}
+
+[role="tab"] {
+  position: relative;
+  inline-size: 100%;
+  padding: var(--spacing-3) var(--spacing-2);
+  color: var(--color-panel-fg);
+  text-align: center;
+  transition: background var(--transition);
+
+  &:hover:not([aria-selected="true"]) {
+    color: var(--color-primary-fg);
+    background-color: var(--color-primary-subtle);
   }
 
-  ul {
-    display: grid;
-    grid-template-columns: repeat(v-bind(total), 1fr);
-    padding: 0;
-    margin: 0;
-    margin-block-end: var(--spacing-4);
-    list-style: none outside;
-    background-color: var(--color-panel-bg);
-    border-block-end: 2px solid var(--color-primary-emphasized);
-
-    &::before {
-      position: absolute;
-      inset-block-end: anchor(bottom);
-      inset-inline-start: anchor(left);
-      display: block;
-      /* stylelint-disable-next-line declaration-property-value-no-unknown */
-      inline-size: anchor-size(inline);
-      /* stylelint-disable-next-line declaration-property-value-no-unknown */
-      block-size: anchor-size(block);
-      position-anchor: v-bind(anchor);
-      content: '';
-      background: var(--color-primary-solid);
-      transition:
-        left var(--transition),
-        width var(--transition);
-    }
+  &[aria-selected="true"] {
+    anchor-name: v-bind(anchor);
+    color: var(--color-primary-fg);
   }
+}
 
-  [role='tab'] {
-    position: relative;
-    inline-size: 100%;
-    padding: var(--spacing-3) var(--spacing-2);
-    color: var(--color-panel-fg);
-    text-align: center;
-    transition: background var(--transition);
+[role="tabpanel"] {
+  display: none;
+  opacity: 0;
+  transition:
+    opacity var(--transition-reduced),
+    overlay allow-discrete,
+    display allow-discrete;
 
-    &:hover:not([aria-selected='true']) {
-      color: var(--color-primary-fg);
-      background-color: var(--color-primary-subtle);
-    }
-
-    &[aria-selected='true'] {
-      anchor-name: v-bind(anchor);
-      color: var(--color-primary-fg);
-    }
+  &.active {
+    display: block;
+    opacity: 1;
+    transition-delay: 0.1s;
   }
+}
 
-  [role='tabpanel'] {
-    display: none;
+@starting-style {
+  [role="tabpanel"].active {
     opacity: 0;
-    transition:
-      opacity var(--transition-reduced),
-      overlay allow-discrete,
-      display allow-discrete;
-
-    &.active {
-      display: block;
-      opacity: 1;
-      transition-delay: 0.1s;
-    }
-  }
-
-  @starting-style {
-    [role='tabpanel'].active {
-      opacity: 0;
-    }
   }
 }
 </style>

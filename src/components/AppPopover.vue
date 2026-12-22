@@ -13,8 +13,7 @@ defineOptions({
 </script>
 
 <template>
-  <button :interestfor="id" :popovertarget="id" v-bind="$attrs"><slot name="anchor" /></button>
-
+  <button :interestfor="id" :popovertarget="id" v-bind="$attrs" type="button"><slot name="anchor" /></button>
   <div :id popover="hint"><slot /></div>
 </template>
 

@@ -22,42 +22,40 @@ defineProps<{
 </template>
 
 <style lang="css" scoped>
-@scope (.breadcrumb) {
-  :scope {
-    margin-block-end: var(--spacing-4);
+.breadcrumb {
+  margin-block-end: var(--spacing-4);
+}
+
+ol {
+  display: flex;
+  gap: var(--spacing-2);
+  padding: 0;
+  margin: 0;
+  list-style: none outside;
+}
+
+li {
+  display: flex;
+  gap: var(--spacing-2);
+  align-items: center;
+
+  &:not(:last-child)::after {
+    content: "/";
   }
+}
 
-  ol {
-    display: flex;
-    gap: var(--spacing-2);
-    padding: 0;
-    margin: 0;
-    list-style: none outside;
-  }
+a {
+  &[aria-current="page"] {
+    color: var(--color-fg);
 
-  li {
-    display: flex;
-    gap: var(--spacing-2);
-    align-items: center;
-
-    &:not(:last-child)::after {
-      content: '/';
+    &:not(:hover) {
+      text-decoration: none;
     }
   }
+}
 
-  a {
-    &[aria-current='page'] {
-      color: var(--color-fg);
-
-      &:not(:hover) {
-        text-decoration: none;
-      }
-    }
-  }
-
-  svg {
-    inline-size: 1.25em;
-    translate: 0 -1px;
-  }
+svg {
+  inline-size: 1.25em;
+  translate: 0 -1px;
 }
 </style>
