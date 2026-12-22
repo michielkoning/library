@@ -68,11 +68,13 @@ button {
 }
 
 select {
-  display: flex;
-  gap: var(--spacing-2);
-  align-items: center;
-  justify-content: space-between;
-  appearance: base-select;
+  @supports (appearance: base-select) {
+    display: flex;
+    gap: var(--spacing-2);
+    align-items: center;
+    justify-content: space-between;
+    appearance: base-select;
+  }
 
   &::checkmark {
     display: block;

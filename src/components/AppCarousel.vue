@@ -12,7 +12,7 @@ const total = computed(() => {
 
 <template>
   <div class="wrapper">
-    <ul>
+    <ul :tabindex="total > 1 ? 0 : undefined">
       <li v-for="item in items" :key="item">
         <slot :name="item" />
       </li>
@@ -68,11 +68,13 @@ ul {
 
   &::scroll-button(left) {
     inset-inline-start: 1em;
+    content: '' / 'Previous slide';
     rotate: 180deg;
   }
 
   &::scroll-button(right) {
     inset-inline-end: 1em;
+    content: '' / 'Next slide';
   }
 
   &:has(> li:nth-child(2)) {
