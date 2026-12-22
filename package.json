@@ -25,11 +25,16 @@
     "preview": "vite preview",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
-    "lint": "run-s \"lint:*\" format",
-    "lint:oxlint": "oxlint . --fix",
-    "lint:eslint": "eslint . --fix --cache",
-    "lint:css": "stylelint \"**/*.{css,vue}\" --fix",
-    "format": "oxfmt src/"
+    "lint": "run-s \"lint:*\" format:check",
+    "lint:oxlint": "oxlint .",
+    "lint:eslint": "eslint .",
+    "lint:css": "stylelint \"src/**/*.{css,vue}\"",
+    "format": "oxfmt src/",
+    "fix": "run-s \"fix:*\" format",
+    "fix:oxlint": "pnpm lint:oxlint --fix",
+    "fix:eslint": "pnpm lint:eslint --fix",
+    "fix:css": "pnpm lint:css --fix",
+    "format:check": "oxfmt --check src/"
   },
   "dependencies": {
     "@vee-validate/zod": "^4.15.1",

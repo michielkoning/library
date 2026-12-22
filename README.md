@@ -39,7 +39,9 @@ Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scr
 | --- | --- |
 | `pnpm type-check` | Checks Vue and TypeScript types. |
 | `pnpm build` | Runs type checking and builds the library into `dist/`. |
-| `pnpm lint` | Runs Oxlint, ESLint, and Stylelint with automatic fixes enabled. |
+| `pnpm lint` | Checks Oxlint, ESLint, Stylelint, and formatting without writing files. |
+| `pnpm fix` | Applies available lint fixes and formats source files. |
+| `pnpm format:check` | Checks source formatting without writing files. |
 | `pnpm format` | Formats files in `src/`. |
 
 Public component exports are defined in `src/index.ts`. Component source lives in `src/components/`, shared CSS and themes in `src/assets/css/`, and demo pages in `src/views/`.

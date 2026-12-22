@@ -7,6 +7,9 @@
   ],
   "plugins": ["stylelint-use-logical"],
   "rules": {
+    "@stylistic/string-quotes": "single",
+    "@stylistic/declaration-block-trailing-semicolon": null,
+    "@stylistic/declaration-colon-newline-after": null,
     "csstools/use-logical": "always",
     "import-notation": null,
     "at-rule-no-unknown": [
