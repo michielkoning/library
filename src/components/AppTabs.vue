@@ -57,12 +57,12 @@ const total = computed(() => {
     <ul role="tablist">
       <li v-for="(tab, index) in tabs" :key="tab.id" role="presentation">
         <button
-          :id="`tab-${tab.id}`"
+          :id="`tab-${tab.id}-${id}`"
           ref="button"
           type="button"
           role="tab"
           :aria-selected="selectedTab === index"
-          :aria-controls="`panel-${tab.id}`"
+          :aria-controls="`panel-${tab.id}-${id}`"
           :tabindex="selectedTab === index ? undefined : '-1'"
           @keydown.right="nextTab"
           @keydown.left="previousTab"
@@ -77,9 +77,9 @@ const total = computed(() => {
     <div class="panel">
       <div
         v-for="(tab, index) in tabs"
-        :id="`panel-${tab.id}`"
+        :id="`panel-${tab.id}-${id}`"
         :key="tab.id"
-        :aria-labelledby="`tab-${tab.id}`"
+        :aria-labelledby="`tab-${tab.id}-${id}`"
         role="tabpanel"
         tabindex="0"
         :class="{
