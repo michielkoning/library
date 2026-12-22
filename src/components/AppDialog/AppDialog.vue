@@ -10,7 +10,7 @@ withDefaults(
   }>(),
   {
     size: 'lg',
-    labelClose: 'Close'
+    labelClose: 'Close',
   },
 )
 </script>
@@ -19,12 +19,7 @@ withDefaults(
   <dialog :id="id" closedby="any" :aria-label="title" :class="`dialog-${size}`">
     <header>
       <h2>{{ title }}</h2>
-      <button
-        :commandfor="id"
-        command="close"
-        class="btn-close"
-        :aria-label="labelClose"
-      >
+      <button :commandfor="id" command="close" class="btn-close" :aria-label="labelClose">
         <icon icon="solar:close-circle-bold" />
       </button>
     </header>

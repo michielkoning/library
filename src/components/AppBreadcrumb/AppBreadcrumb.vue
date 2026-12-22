@@ -40,12 +40,12 @@ li {
   align-items: center;
 
   &:not(:last-child)::after {
-    content: "/";
+    content: '/';
   }
 }
 
 a {
-  &[aria-current="page"] {
+  &[aria-current='page'] {
     color: var(--color-fg);
 
     &:not(:hover) {

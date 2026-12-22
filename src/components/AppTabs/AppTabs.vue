@@ -121,7 +121,7 @@ ul {
     /* stylelint-disable-next-line declaration-property-value-no-unknown */
     block-size: anchor-size(block);
     position-anchor: v-bind(anchor);
-    content: "";
+    content: '';
     background: var(--color-primary-solid);
     transition:
       left var(--transition),
@@ -129,7 +129,7 @@ ul {
   }
 }
 
-[role="tab"] {
+[role='tab'] {
   position: relative;
   inline-size: 100%;
   padding: var(--spacing-3) var(--spacing-2);
@@ -137,18 +137,18 @@ ul {
   text-align: center;
   transition: background var(--transition);
 
-  &:hover:not([aria-selected="true"]) {
+  &:hover:not([aria-selected='true']) {
     color: var(--color-primary-fg);
     background-color: var(--color-primary-subtle);
   }
 
-  &[aria-selected="true"] {
+  &[aria-selected='true'] {
     anchor-name: v-bind(anchor);
     color: var(--color-primary-fg);
   }
 }
 
-[role="tabpanel"] {
+[role='tabpanel'] {
   display: none;
   opacity: 0;
   transition:
@@ -164,7 +164,7 @@ ul {
 }
 
 @starting-style {
-  [role="tabpanel"].active {
+  [role='tabpanel'].active {
     opacity: 0;
   }
 }
