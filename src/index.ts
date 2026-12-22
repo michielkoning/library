@@ -1,25 +1,26 @@
 import '@/assets/css/base.css'
 
-import AppButton from '@/components/AppButton/AppButton.vue'
-import AppNotification from '@/components/AppNotification/AppNotification.vue'
-import AppTabs from '@/components/AppTabs/AppTabs.vue'
-import AppCarousel from '@/components/AppCarousel/AppCarousel.vue'
-import AppPagination from '@/components/AppPagination/AppPagination.vue'
-import CenterWrapper from '@/components/CenterWrapper/CenterWrapper.vue'
-import ScrollSpy from '@/components/ScrollSpy/ScrollSpy.vue'
 import AppBreadcrumb from '@/components/AppBreadcrumb/AppBreadcrumb.vue'
+import AppButton from '@/components/AppButton/AppButton.vue'
+import AppCarousel from '@/components/AppCarousel/AppCarousel.vue'
 import AppDialog from '@/components/AppDialog/AppDialog.vue'
-import AppPopover from '@/components/AppPopover/AppPopover.vue'
-import ClickableWrapper from '@/components/ClickableWrapper/ClickableWrapper.vue'
-import SummaryDetails from '@/components/SummaryDetails/SummaryDetails.vue'
 import AppForm from '@/components/Forms/AppForm/AppForm.vue'
-import FormField from '@/components/Forms/FormField/FormField.vue'
-import RadioGroup from '@/components/Forms/RadioGroup/RadioGroup.vue'
-import SelectField from '@/components/Forms/SelectField/SelectField.vue'
-import TextareaField from '@/components/Forms/TextareaField/TextareaField.vue'
+import AppNotification from '@/components/AppNotification/AppNotification.vue'
+import AppPagination from '@/components/AppPagination/AppPagination.vue'
+import AppPopover from '@/components/AppPopover/AppPopover.vue'
+import AppTabs from '@/components/AppTabs/AppTabs.vue'
+import CenterWrapper from '@/components/CenterWrapper/CenterWrapper.vue'
+import CheckboxGroup from '@/components/Forms/CheckboxGroup/CheckboxGroup.vue'
+import ClickableWrapper from '@/components/ClickableWrapper/ClickableWrapper.vue'
 import FormErrorMessage from '@/components/Forms/FormErrorMessage/FormErrorMessage.vue'
+import FormField from '@/components/Forms/FormField/FormField.vue'
 import FormFieldset from '@/components/Forms/FormFieldset/FormFieldset.vue'
+import RadioGroup from '@/components/Forms/RadioGroup/RadioGroup.vue'
+import ScrollSpy from '@/components/ScrollSpy/ScrollSpy.vue'
 import SearchField from '@/components/Forms/SearchField/SearchField.vue'
+import SelectField from '@/components/Forms/SelectField/SelectField.vue'
+import SummaryDetails from '@/components/SummaryDetails/SummaryDetails.vue'
+import TextareaField from '@/components/Forms/TextareaField/TextareaField.vue'
 import TextField from '@/components/Forms/TextField/TextField.vue'
 
 export {
@@ -29,6 +30,7 @@ export {
   AppCarousel,
   AppPagination,
   CenterWrapper,
+  CheckboxGroup,
   ScrollSpy,
   AppBreadcrumb,
   AppDialog,
