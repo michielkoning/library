@@ -8,14 +8,27 @@ import { libInjectCss } from "vite-plugin-lib-inject-css";
 import dts from "unplugin-dts/vite";
 import { filterKnownWarnings } from "./vite-plugin-filter-warnings.ts";
 
-export default defineConfig({
+const browserEntries = {
+  // Standalone CSS entries keep both public stylesheets opt-in.
+  index: resolve(import.meta.dirname, "src/assets/css/base.css"),
+  wdt: resolve(import.meta.dirname, "src/assets/css/themes/wdt/_base.css"),
+  ...Object.fromEntries(
+    globSync("src/components/**/*.vue", { cwd: import.meta.dirname }).map((file) => [
+      basename(file, ".vue"),
+      resolve(import.meta.dirname, file),
+    ]),
+  ),
+};
+
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     filterKnownWarnings,
-    libInjectCss(),
-    dts({
-      processor: "vue",
-      tsconfigPath: "./tsconfig.app.json",
-    }),
+    !isSsrBuild && libInjectCss(),
+    !isSsrBuild &&
+      dts({
+        processor: "vue",
+        tsconfigPath: "./tsconfig.app.json",
+      }),
     vue({
       template: {
         compilerOptions: {
@@ -25,19 +38,16 @@ export default defineConfig({
     }),
     vueDevTools(),
   ],
+  // Iconify is bundled in both entries and is only a development dependency.
+  ssr: { noExternal: ["@iconify/vue"] },
   build: {
+    outDir: isSsrBuild ? "dist/ssr" : "dist",
+    copyPublicDir: !isSsrBuild,
     target: "esnext",
     lib: {
       entry: {
         library: resolve(import.meta.dirname, "src/index.ts"),
-        // Standalone CSS entries keep both public stylesheets opt-in.
-        index: resolve(import.meta.dirname, "src/assets/css/base.css"),
-        wdt: resolve(import.meta.dirname, "src/assets/css/themes/wdt/_base.css"),
-        ...Object.fromEntries(
-          globSync("src/components/**/*.vue", { cwd: import.meta.dirname }).map(
-            (file) => [basename(file, ".vue"), resolve(import.meta.dirname, file)],
-          ),
-        ),
+        ...(!isSsrBuild && browserEntries),
       },
       formats: ["es"],
       fileName: (_, name) => `${name}.js`,
@@ -55,4 +65,4 @@ export default defineConfig({
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
-});
+}));

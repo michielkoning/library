@@ -26,7 +26,11 @@ import '@m11g/library/wdt.css'
 
 `style.css` now contains only shared element styles and variables. Keep that import when upgrading. Each component imports its own CSS, including styles for any child components it uses. For example, a Vite production build using only `AppButton` leaves out the carousel and form component styles. Loading `style.css` alone no longer provides component styles.
 
-For Vite SSR, set `ssr.noExternal: ['@m11g/library']` in your Vite config so Vite processes the CSS imports before Node loads the components.
+## Server-side rendering
+
+Use the same named imports on the server and in the browser. Node resolves `@m11g/library` to an SSR build without CSS imports. Vite SSR no longer needs `ssr.noExternal` for this package.
+
+The browser build loads component CSS. Import `@m11g/library/style.css` and the optional `@m11g/library/wdt.css` in your client entry. Include the client build’s stylesheets in the server-rendered HTML so styles are available before hydration.
 
 ## Browser support
 
@@ -62,7 +66,7 @@ Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scr
 | `pnpm test:coverage` | Reports coverage for every Vue component under `src/components/`, including untested files. Open `coverage/index.html` to inspect uncovered lines. |
 | `pnpm test:watch` | Reruns affected tests as files change. |
 | `pnpm type-check` | Checks Vue and TypeScript types. |
-| `pnpm build` | Runs type checking and builds the library into `dist/`. |
+| `pnpm build` | Runs type checking and builds browser and SSR entries into `dist/` and `dist/ssr/`. |
 | `pnpm lint` | Applies Oxlint, ESLint, and Stylelint fixes, then runs `pnpm format`. |
 | `pnpm format` | Formats files in `src/` with Oxfmt. |
 

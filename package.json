@@ -17,6 +17,7 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "node": "./dist/ssr/library.js",
       "import": "./dist/library.js"
     },
     "./style.css": "./dist/index.css",
@@ -29,7 +30,7 @@
     "test:watch": "vitest",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
-    "build-only": "vite build",
+    "build-only": "vite build && vite build --ssr",
     "type-check": "vue-tsc --build",
     "lint": "run-s \"lint:*\" format",
     "lint:oxlint": "oxlint . --fix",
