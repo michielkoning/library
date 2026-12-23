@@ -7,6 +7,13 @@
 - Keep public exports in `src/index.ts`. When moving components, check imports in other components, `src/App.vue`, and `src/views/`.
 - Put static component styles in the Vue style block. Inline declarations in templates can trigger Stylelint's `no-invalid-position-declaration` rule.
 
+## Storybook
+
+- Keep a small `Name.stories.ts` beside each component, including form controls. Update it when props, slots, or interactions change. Follow `AppButton.stories.ts` for typed args and `AppTabs.stories.ts` for named slots.
+- Reuse the theme and in-memory router in `.storybook/preview.ts`. Keep `.storybook/main.ts` independent of the library build plugins and align its `@` alias and Vue compiler options with `vite.config.ts`.
+- Both builds use `filterKnownWarnings` from `vite-plugin-filter-warnings.ts` for known Vue and Lightning CSS diagnostics. Keep filters narrow and investigate new warnings before extending them.
+- Use `pnpm storybook` to check interactions in a browser and `pnpm build-storybook` to verify story or configuration changes. Keep generated `storybook-static/` files out of Git. The CLI maintains `.storybook/storybook.lock`.
+
 ## Verification
 
 - Start with a focused test such as `pnpm test AppButton`. Use Vitest, Vue Test Utils, and jsdom. Exercise observable behavior and edge cases. Keep tests independent of live services and wall-clock timing.

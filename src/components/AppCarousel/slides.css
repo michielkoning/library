@@ -1,0 +1,6 @@
+.story-slide {
+  padding-block: 5rem;
+  margin: 0;
+  text-align: center;
+  background-color: var(--color-primary-subtle);
+}

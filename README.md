@@ -58,10 +58,18 @@ pnpm dev
 
 Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scroll spy, and colors.
 
+## Explore components in Storybook
+
+After installing dependencies, run `pnpm storybook` and open [localhost:6006](http://localhost:6006). Select **AppButton → Default** and change the title or variant in Controls. Try **AppTabs** to check keyboard navigation or **Forms → AppForm** to test validation and submission locally.
+
+The [preview](.storybook/preview.ts) loads the base styles, WDT theme, and fonts. It uses an in-memory Vue Router so you can try links and pagination without leaving the story.
+
 ## Development commands
 
 | Command | What it does |
 | --- | --- |
+| `pnpm storybook` | Starts Storybook on port 6006. |
+| `pnpm build-storybook` | Builds the static Storybook site in `storybook-static/`, separate from the published library. |
 | `pnpm test` | Runs the Vitest suite once. |
 | `pnpm test:coverage` | Reports coverage for every Vue component under `src/components/`, including untested files. Open `coverage/index.html` to inspect uncovered lines. |
 | `pnpm test:watch` | Reruns affected tests as files change. |
@@ -72,20 +80,24 @@ Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scr
 
 ## Adding and testing components
 
-Give each component its own folder and keep its Vitest file beside it. Form components follow the same convention under `Forms/`.
+Keep each component, its story, and its Vitest file together. Form components follow the same convention under `Forms/`.
 
 ```text
 src/components/
 ├── AppButton/
 │   ├── AppButton.vue
+│   ├── AppButton.stories.ts
 │   └── AppButton.test.ts
 └── Forms/
     └── TextField/
         ├── TextField.vue
+        ├── TextField.stories.ts
         └── TextField.test.ts
 ```
 
 Export public components from [src/index.ts](src/index.ts). Shared styles and themes live in [src/assets/css/](src/assets/css/) and demo pages in [src/views/](src/views/).
+
+Storybook discovers `src/components/**/*.stories.ts` automatically. Start with a small `Default` story using typed args like [AppButton](src/components/AppButton/AppButton.stories.ts). For named slots or extra markup, use a custom render function like [AppTabs](src/components/AppTabs/AppTabs.stories.ts). Run `pnpm build-storybook` to check the static build.
 
 Run `pnpm test AppButton` while working on [AppButton](src/components/AppButton/AppButton.test.ts). Tests use Vue Test Utils and jsdom. Check behavior such as keyboard navigation, disabled states, and emitted events. Use the demo in a browser to verify layout and native browser interactions that jsdom cannot reproduce.
 

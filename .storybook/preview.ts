@@ -5,5 +5,10 @@ import '../src/assets/css/themes/wdt/_base.css'
 import '../src/assets/css/themes/wdt/fonts.css'
 
 setup((app) => {
-  app.use(createRouter({ history: createMemoryHistory(), routes: [] }))
+  app.use(
+    createRouter({
+      history: createMemoryHistory(),
+      routes: [{ path: '/:pathMatch(.*)*', component: { render: () => null } }],
+    }),
+  )
 })
