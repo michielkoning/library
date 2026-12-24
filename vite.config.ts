@@ -2,7 +2,6 @@ import { globSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
-import vueDevTools from "vite-plugin-vue-devtools";
 import { basename, resolve } from "node:path";
 import { libInjectCss } from "vite-plugin-lib-inject-css";
 import dts from "unplugin-dts/vite";
@@ -36,13 +35,11 @@ export default defineConfig(({ isSsrBuild }) => ({
         },
       },
     }),
-    vueDevTools(),
   ],
   // Iconify is bundled in both entries and is only a development dependency.
   ssr: { noExternal: ["@iconify/vue"] },
   build: {
     outDir: isSsrBuild ? "dist/ssr" : "dist",
-    copyPublicDir: !isSsrBuild,
     target: "esnext",
     lib: {
       entry: {

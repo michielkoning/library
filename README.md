@@ -1,6 +1,6 @@
 # @m11g/library
 
-A Vue 3 component library for building interfaces with shared styles and theme tokens. It includes buttons, dialogs, popovers, notifications, navigation components, carousels, and form controls. The components are written in TypeScript. The repository also includes a Vite demo app and Storybook examples for exploring components and theme styles.
+A Vue 3 component library for building interfaces with shared styles and theme tokens. It includes buttons, dialogs, popovers, notifications, navigation components, carousels, and form controls. The components are written in TypeScript. Use Storybook to develop components and explore theme styles.
 
 ## Use in a Vue app
 
@@ -40,14 +40,14 @@ The library relies on native browser features and does not install global polyfi
 
 | Component | Browser features and limitations |
 | --- | --- |
-| AppDialog | The demo opener and built-in close button require `commandfor` and `command`. Backdrop dismissal depends on `closedby="any"`. |
+| AppDialog | The Storybook opener and built-in close button require `commandfor` and `command`. Backdrop dismissal depends on `closedby="any"`. |
 | AppPopover | Click activation uses `popovertarget`. Check `popover="hint"` for dismissal behavior, `interestfor` for hover previews and CSS anchor positioning for placement. |
 | AppTabs | Keyboard navigation uses Vue. The moving selection indicator requires CSS anchor positioning. |
 | AppCarousel | The list scrolls horizontally with CSS scroll snapping. Arrow buttons and slide markers require `::scroll-button()` and `::scroll-marker`. |
 | ScrollSpy | Section links use standard URL fragments. Automatic highlighting depends on `scroll-target-group` and `:target-current`. |
 | SelectField | The native select provides the options. Custom picker styling depends on `appearance: base-select` and `::picker(select)`. |
 
-## Run the demo locally
+## Develop locally with Storybook
 
 Use Node.js 22.18 or later in the 22.x series, or Node.js 24.12 or later. From the repository root, run these commands with pnpm.
 
@@ -56,11 +56,7 @@ pnpm install
 pnpm dev
 ```
 
-Open the URL Vite prints. The demo has dedicated pages for forms, carousels, and scroll spy.
-
-## Explore components in Storybook
-
-After installing dependencies, run `pnpm storybook` and open [localhost:6006](http://localhost:6006). Select **Buttons → AppButton → Default** to edit the button label in Controls. Switch between **Solid**, **Outline**, and **Subtle** to compare variants with the same label.
+Open Storybook at [localhost:6006](http://localhost:6006). Select **Buttons → AppButton → Default** to edit the button label in Controls. Switch between **Solid**, **Outline**, and **Subtle** to compare variants with the same label.
 
 | Sidebar group | Contents |
 | --- | --- |
@@ -82,7 +78,7 @@ The [preview](.storybook/preview.ts) loads the base styles, WDT theme, and fonts
 
 | Command | What it does |
 | --- | --- |
-| `pnpm storybook` | Starts Storybook on port 6006. |
+| `pnpm dev` | Starts Storybook on port 6006. `pnpm storybook` is an alias. |
 | `pnpm build-storybook` | Builds the static Storybook site in `storybook-static/`, separate from the published library. |
 | `pnpm test` | Runs the Vitest suite once. |
 | `pnpm test:coverage` | Reports coverage for every Vue component under `src/components/`, including untested files. Open `coverage/index.html` to inspect uncovered lines. |
@@ -109,7 +105,7 @@ src/components/
         └── TextField.test.ts
 ```
 
-Export public components from [src/index.ts](src/index.ts). Shared styles and themes live in [src/assets/css/](src/assets/css/) and demo pages in [src/views/](src/views/).
+Export public components from [src/index.ts](src/index.ts). Shared styles and themes live in [src/assets/css/](src/assets/css/).
 
 ### Writing stories
 
@@ -120,11 +116,11 @@ Storybook discovers component stories in `src/components/**/*.stories.ts` and re
 - Use short, realistic examples from community workshops and gallery visits. Give dialogs and expandable panels enough text to show how paragraphs and lists wrap.
 - Use a custom render function for [named slots](src/components/AppTabs/AppTabs.stories.ts) or [multiple instances](src/components/SummaryDetails/SummaryDetails.stories.ts). Use `<app-button>` for story triggers, as in [AppDialog](src/components/AppDialog/AppDialog.stories.ts).
 
-Check the interaction in `pnpm storybook`, then run `pnpm type-check` and `pnpm build-storybook`. The static site stays in `storybook-static/` and is excluded from the npm package.
+Check the interaction in Storybook with `pnpm dev`, then run `pnpm type-check` and `pnpm build-storybook`. The static site stays in `storybook-static/` and is excluded from the npm package.
 
 ### Testing components
 
-Run `pnpm test AppButton` while working on [AppButton](src/components/AppButton/AppButton.test.ts). Tests use Vue Test Utils and jsdom. Check behavior such as keyboard navigation, disabled states, and emitted events. Use the demo in a browser to verify layout and native browser interactions that jsdom cannot reproduce.
+Run `pnpm test AppButton` while working on [AppButton](src/components/AppButton/AppButton.test.ts). Tests use Vue Test Utils and jsdom. Check behavior such as keyboard navigation, disabled states, and emitted events. Use Storybook in a browser to verify layout and native browser interactions that jsdom cannot reproduce.
 
 `pnpm test:coverage` generates a V8 report for every component, including files that no test imports. Open `coverage/index.html` to inspect missed branches, or read `coverage/coverage-summary.json` for per-file totals. A component can execute every line while still missing a branch, such as a disabled state.
 

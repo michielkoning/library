@@ -4,7 +4,7 @@
 
 - Use pnpm and keep `package.json` and `pnpm-lock.yaml` in sync. After resolving dependency conflicts, verify with `pnpm install --frozen-lockfile`.
 - Use `src/components/Name/Name.vue` and `Name.test.ts` in the same folder. Keep form controls under `src/components/Forms/Name/`. Match the exact path casing used on Linux.
-- Keep public exports in `src/index.ts`. When moving components, check imports in other components, `src/App.vue`, and `src/views/`.
+- Keep public exports in `src/index.ts`. When moving components, check imports in other components, stories, and `.storybook/pages/`.
 - Put static component styles in the Vue style block. Inline declarations in templates can trigger Stylelint's `no-invalid-position-declaration` rule.
 
 ## Storybook
@@ -17,7 +17,7 @@
 - Use a separate named story for a composed example. For instance, the SummaryDetails `Accordion` story groups three instances with the same `name`.
 - Reuse the theme and in-memory router in `.storybook/preview.ts`. Keep `.storybook/main.ts` independent of the library build plugins and align its `@` alias and Vue compiler options with `vite.config.ts`.
 - Both builds use `filterKnownWarnings` from `vite-plugin-filter-warnings.ts` for known Vue and Lightning CSS diagnostics. Keep filters narrow and investigate new warnings before extending them.
-- Use `pnpm storybook` to check interactions in a browser. Run `pnpm type-check` and `pnpm build-storybook` for story or configuration changes. After regrouping, verify titles and IDs in `storybook-static/index.json`. Keep generated `storybook-static/` files out of Git. The CLI maintains `.storybook/storybook.lock`.
+- Use `pnpm dev` to check interactions in a browser. Run `pnpm type-check` and `pnpm build-storybook` for story or configuration changes. After regrouping, verify titles and IDs in `storybook-static/index.json`. Keep generated `storybook-static/` files out of Git. The CLI maintains `.storybook/storybook.lock`.
 
 ## Verification
 
