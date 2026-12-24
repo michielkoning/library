@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import AppBreadcrumb from './AppBreadcrumb.vue'
 
 const meta = {
+  title: 'Disclosure/AppBreadcrumb',
+  id: 'appbreadcrumb',
   component: AppBreadcrumb,
 } satisfies Meta<typeof AppBreadcrumb>
 

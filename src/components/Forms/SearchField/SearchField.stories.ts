@@ -11,8 +11,6 @@ export const Default: StoryObj<typeof meta> = {
   args: {
     name: 'search',
     title: 'Search events',
-    placeholder: 'Event name',
-    labelSearch: 'Search',
     toolparamdescription: 'Event search terms',
   },
 }

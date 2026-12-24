@@ -8,7 +8,7 @@ const meta = {
 export default meta
 
 export const Default: StoryObj<typeof meta> = {
-  args: { id: 'guests', title: 'Number of guests' },
+  args: { id: 'copies', title: 'Number of prints' },
   render: (args) => ({
     components: { FormField },
     setup() {

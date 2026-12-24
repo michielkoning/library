@@ -60,7 +60,18 @@ Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scr
 
 ## Explore components in Storybook
 
-After installing dependencies, run `pnpm storybook` and open [localhost:6006](http://localhost:6006). Select **AppButton → Default** and change the title or variant in Controls. Try **AppTabs** to check keyboard navigation or **Forms → AppForm** to test validation and submission locally.
+After installing dependencies, run `pnpm storybook` and open [localhost:6006](http://localhost:6006). Select **Buttons → AppButton → Default** to edit the button label in Controls. Switch between **Solid**, **Outline**, and **Subtle** to compare variants with the same label.
+
+| Sidebar group | Components |
+| --- | --- |
+| Wrappers | CenterWrapper, ClickableWrapper |
+| Buttons | AppButton, AppPagination |
+| Forms | AppForm, CheckboxField, CheckboxGroup, FormErrorMessage, FormField, FormFieldset, RadioGroup, SearchField, SelectField, TextField, TextareaField |
+| Overlays | AppDialog, AppPopover |
+| Disclosure | AppBreadcrumb, AppCarousel, AppTabs, ScrollSpy, SummaryDetails |
+| Feedback | AppNotification |
+
+Try **Disclosure → SummaryDetails → Accordion** to see how three questions share a single `name` so only one answer opens at a time. Use **Disclosure → AppTabs** to try keyboard navigation or **Forms → AppForm** to test validation and submission locally.
 
 The [preview](.storybook/preview.ts) loads the base styles, WDT theme, and fonts. It uses an in-memory Vue Router so you can try links and pagination without leaving the story.
 
@@ -97,7 +108,18 @@ src/components/
 
 Export public components from [src/index.ts](src/index.ts). Shared styles and themes live in [src/assets/css/](src/assets/css/) and demo pages in [src/views/](src/views/).
 
-Storybook discovers `src/components/**/*.stories.ts` automatically. Start with a small `Default` story using typed args like [AppButton](src/components/AppButton/AppButton.stories.ts). For named slots or extra markup, use a custom render function like [AppTabs](src/components/AppTabs/AppTabs.stories.ts). Run `pnpm build-storybook` to check the static build.
+### Writing stories
+
+Storybook discovers `src/components/**/*.stories.ts` automatically. Set the story metadata `title` to `Group/ComponentName`, such as `Buttons/AppPagination`. Components under `Forms/` inherit their group from the folder. When regrouping stories, preserve their IDs and export names so existing links still work. The [Storybook configuration](.storybook/main.ts) sets the sidebar order.
+
+- Start with a typed `Default` story. Supply required props and enough content to demonstrate the component. Leave optional props such as `placeholder` unset unless the story demonstrates them.
+- For a `variant` prop, add a named story for each value. Keep the text and other props in `meta.args` and vary only `variant`. See [AppButton](src/components/AppButton/AppButton.stories.ts) and [AppNotification](src/components/AppNotification/AppNotification.stories.ts).
+- Use short, realistic examples from community workshops and gallery visits. Give dialogs and expandable panels enough text to show how paragraphs and lists wrap.
+- Use a custom render function for [named slots](src/components/AppTabs/AppTabs.stories.ts) or [multiple instances](src/components/SummaryDetails/SummaryDetails.stories.ts). Use `<app-button>` for story triggers, as in [AppDialog](src/components/AppDialog/AppDialog.stories.ts).
+
+Check the interaction in `pnpm storybook`, then run `pnpm type-check` and `pnpm build-storybook`. The static site stays in `storybook-static/` and is excluded from the npm package.
+
+### Testing components
 
 Run `pnpm test AppButton` while working on [AppButton](src/components/AppButton/AppButton.test.ts). Tests use Vue Test Utils and jsdom. Check behavior such as keyboard navigation, disabled states, and emitted events. Use the demo in a browser to verify layout and native browser interactions that jsdom cannot reproduce.
 

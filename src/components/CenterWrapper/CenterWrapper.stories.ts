@@ -2,13 +2,14 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import CenterWrapper from './CenterWrapper.vue'
 
 const meta = {
+  title: 'Wrappers/CenterWrapper',
+  id: 'centerwrapper',
   component: CenterWrapper,
 } satisfies Meta<typeof CenterWrapper>
 
 export default meta
 
 export const Default: StoryObj<typeof meta> = {
-  args: { size: 'sm' },
   render: (args) => ({
     components: { CenterWrapper },
     setup() {

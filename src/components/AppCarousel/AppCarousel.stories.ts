@@ -3,6 +3,8 @@ import './slides.css'
 import AppCarousel from './AppCarousel.vue'
 
 const meta = {
+  title: 'Disclosure/AppCarousel',
+  id: 'appcarousel',
   component: AppCarousel,
 } satisfies Meta<typeof AppCarousel>
 

@@ -11,7 +11,6 @@ export const Default: StoryObj<typeof meta> = {
   args: {
     name: 'message',
     title: 'Message',
-    placeholder: 'How can we help?',
     toolparamdescription: 'Your message',
   },
 }

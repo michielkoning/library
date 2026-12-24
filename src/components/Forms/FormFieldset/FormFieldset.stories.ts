@@ -9,7 +9,7 @@ const meta = {
 export default meta
 
 export const Default: StoryObj<typeof meta> = {
-  args: { title: 'Your name', columns: 2 },
+  args: { title: 'Your name' },
   render: (args) => ({
     components: { FormFieldset, TextField },
     setup() {

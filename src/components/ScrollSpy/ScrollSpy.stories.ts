@@ -3,6 +3,8 @@ import './sections.css'
 import ScrollSpy from './ScrollSpy.vue'
 
 const meta = {
+  title: 'Disclosure/ScrollSpy',
+  id: 'scrollspy',
   component: ScrollSpy,
 } satisfies Meta<typeof ScrollSpy>
 

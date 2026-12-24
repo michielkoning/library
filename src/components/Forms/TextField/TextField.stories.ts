@@ -9,11 +9,8 @@ export default meta
 
 export const Default: StoryObj<typeof meta> = {
   args: {
-    name: 'email',
-    title: 'Email address',
-    type: 'email',
-    autocomplete: 'email',
-    placeholder: 'you@example.com',
-    toolparamdescription: 'Your email address',
+    name: 'name',
+    title: 'Full name',
+    toolparamdescription: 'Your full name',
   },
 }
