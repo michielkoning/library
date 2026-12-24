@@ -1,6 +1,9 @@
 overrides:
+  # Remove when editorconfig resolves minimatch >=11.0.8 on its own (#43).
   'editorconfig@3>minimatch': ^11.0.10
+  # Remove when htmlparser2 resolves domutils >=4.1.0 on its own (#43).
   'htmlparser2@9>domutils': ^4.1.0
+  # Remove when js-beautify resolves glob >=14.0.6 with minimatch >=11.0.8 on its own (#43).
   'js-beautify@2>glob': ^14.0.6
 
 minimumReleaseAgeExclude:
