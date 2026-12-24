@@ -72,9 +72,17 @@ Use **Core → Buttons** to compare button variants across themes. **Core → Co
 
 Try **Disclosure → SummaryDetails → Accordion** to see how three questions share a single `name` so only one answer opens at a time. Use **Disclosure → AppTabs** to try keyboard navigation or **Forms → AppForm** to test validation and submission locally.
 
-Use the **Color mode** toolbar menu to choose **System** (default), **Light**, or **Dark**.
+Use the **Color mode** toolbar menu to choose **System** (default), **Light**, or **Dark**. Choose **Light** for Adler, which currently lacks dark mode support.
 
-The [preview](.storybook/preview.ts) loads the base styles, WDT theme, and fonts. It uses an in-memory Vue Router so you can try links and pagination without leaving the story.
+The [preview](.storybook/preview.ts) defaults to `wdt`. To choose a local theme, copy `.env.example` to `.env.local` if you don't already have one.
+
+```sh
+cp .env.example .env.local
+```
+
+Set `THEME` to `wdt`, `adler`, or `recepten` in `.env.local` and restart Storybook. For a single run, use `THEME=adler pnpm dev` or `THEME=adler pnpm build-storybook`.
+
+The preview loads the base styles, selected theme, and fonts. It uses an in-memory Vue Router so you can try links and pagination without leaving the story.
 
 ## Development commands
 

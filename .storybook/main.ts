@@ -1,8 +1,9 @@
 import type { StorybookConfig } from '@storybook/vue3-vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath } from 'node:url'
-import { mergeConfig } from 'vite'
+import { loadEnv, mergeConfig } from 'vite'
 import { filterKnownWarnings } from '../vite-plugin-filter-warnings.ts'
+import { themes } from './themes.ts'
 
 export default {
   stories: ['../src/components/**/*.stories.ts', './pages/*.stories.ts'],
@@ -14,9 +15,24 @@ export default {
     // Skip the library build and declaration plugins.
     options: { builder: { viteConfigPath: null } },
   },
-  viteFinal(config) {
+  viteFinal(config, { configType }) {
+    const mode = configType === 'PRODUCTION' ? 'production' : 'development'
+    const { THEME = themes[0] } = loadEnv(mode, process.cwd(), 'THEME')
+    const theme = themes.find((name) => name === THEME)
+    if (!theme) {
+      throw new Error(`THEME must be one of: ${themes.join(', ')}`)
+    }
+
     return mergeConfig(config, {
-      resolve: { alias: { '@': fileURLToPath(new URL('../src', import.meta.url)) } },
+      define: { 'import.meta.env.THEME': JSON.stringify(theme) },
+      resolve: {
+        alias: {
+          '@': fileURLToPath(new URL('../src', import.meta.url)),
+          'storybook-theme.css': fileURLToPath(
+            new URL(`../src/assets/css/themes/${theme}/_base.css`, import.meta.url),
+          ),
+        },
+      },
       plugins: [
         filterKnownWarnings,
         vue({

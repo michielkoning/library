@@ -1,5 +1,5 @@
 /* BASE */
-@import './../chakra/_base.css';
+@import './../base/base-colors.css';
 
 /* THEME */
 @import './../chakra/teal.css';
