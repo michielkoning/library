@@ -4,8 +4,20 @@
 
 - Use pnpm and keep `package.json` and `pnpm-lock.yaml` in sync. After resolving dependency conflicts, verify with `pnpm install --frozen-lockfile`.
 - Use `src/components/Name/Name.vue` and `Name.test.ts` in the same folder. Keep form controls under `src/components/Forms/Name/`. Match the exact path casing used on Linux.
-- Keep public exports in `src/index.ts`. When moving components, check imports in other components, `src/App.vue`, and `src/views/`.
+- Keep public exports in `src/index.ts`. When moving components, check imports in other components, stories, and `.storybook/pages/`.
 - Put static component styles in the Vue style block. Inline declarations in templates can trigger Stylelint's `no-invalid-position-declaration` rule.
+
+## Storybook
+
+- Keep a small `Name.stories.ts` beside each component, including form controls. Update it when props, slots, or interactions change. Follow `AppButton.stories.ts` for typed args and `AppTabs.stories.ts` for named slots.
+- Follow the README sidebar table and the order in `.storybook/main.ts` (Core, Wrappers, Buttons, Forms, Overlays, Disclosure, Feedback). Use `Group/ComponentName` in the meta title. Form stories inherit `Forms` from their folder. Keep both wrappers in Wrappers and AppPagination in Buttons. Preserve existing story IDs and export names when regrouping.
+- Keep reference pages in `.storybook/pages/` and use the `Core` sidebar group. Follow `Typography.stories.ts` for the `Core/Typography` example. Keep these pages separate from the published components.
+- Keep `Default` minimal. Omit optional props such as placeholders, sizes, and autocomplete unless needed for the example. For components with a `variant` prop, add a named story per variant. Share text and other props through `meta.args` so only the variant changes.
+- Use community arts, gallery, or workshop examples. Avoid shopping, delivery, and booking copy. Include enough content to exercise wrapping in dialogs, tabs, and expandable sections. Use `<app-button>` for story triggers and preserve the attributes that connect triggers to their targets.
+- Use a separate named story for a composed example. For instance, the SummaryDetails `Accordion` story groups three instances with the same `name`.
+- Reuse the theme and in-memory router in `.storybook/preview.ts`. Keep `.storybook/main.ts` independent of the library build plugins and align its `@` alias and Vue compiler options with `vite.config.ts`.
+- Both builds use `filterKnownWarnings` from `vite-plugin-filter-warnings.ts` for known Vue and Lightning CSS diagnostics. Keep filters narrow and investigate new warnings before extending them.
+- Use `pnpm dev` to check interactions in a browser. Run `pnpm type-check` and `pnpm build-storybook` for story or configuration changes. After regrouping, verify titles and IDs in `storybook-static/index.json`. Keep generated `storybook-static/` files out of Git. The CLI maintains `.storybook/storybook.lock`.
 
 ## Verification
 

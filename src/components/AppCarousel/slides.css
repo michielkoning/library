@@ -1,0 +1,8 @@
+.story-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 40vh;
+  padding-block: var(--spacing-4);
+  background-color: var(--color-primary-subtle);
+}
