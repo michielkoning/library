@@ -10,7 +10,8 @@
 ## Storybook
 
 - Keep a small `Name.stories.ts` beside each component, including form controls. Update it when props, slots, or interactions change. Follow `AppButton.stories.ts` for typed args and `AppTabs.stories.ts` for named slots.
-- Follow the README sidebar table and the order in `.storybook/main.ts` (Wrappers, Buttons, Forms, Overlays, Disclosure, Feedback). Use `Group/ComponentName` in the meta title. Form stories inherit `Forms` from their folder. Keep both wrappers in Wrappers and AppPagination in Buttons. Preserve existing story IDs and export names when regrouping.
+- Follow the README sidebar table and the order in `.storybook/main.ts` (Core, Wrappers, Buttons, Forms, Overlays, Disclosure, Feedback). Use `Group/ComponentName` in the meta title. Form stories inherit `Forms` from their folder. Keep both wrappers in Wrappers and AppPagination in Buttons. Preserve existing story IDs and export names when regrouping.
+- Keep reference pages in `.storybook/pages/` and use the `Core` sidebar group. Follow `Typography.stories.ts` for the `Core/Typography` example. Keep these pages separate from the published components.
 - Keep `Default` minimal. Omit optional props such as placeholders, sizes, and autocomplete unless needed for the example. For components with a `variant` prop, add a named story per variant. Share text and other props through `meta.args` so only the variant changes.
 - Use community arts, gallery, or workshop examples. Avoid shopping, delivery, and booking copy. Include enough content to exercise wrapping in dialogs, tabs, and expandable sections. Use `<app-button>` for story triggers and preserve the attributes that connect triggers to their targets.
 - Use a separate named story for a composed example. For instance, the SummaryDetails `Accordion` story groups three instances with the same `name`.

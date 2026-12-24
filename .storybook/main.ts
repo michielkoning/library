@@ -5,8 +5,10 @@ import { mergeConfig } from 'vite'
 import { filterKnownWarnings } from '../vite-plugin-filter-warnings.ts'
 
 export default {
-  stories: ['../src/components/**/*.stories.ts'],
-  storySorts: [{ order: ['Wrappers', 'Buttons', 'Forms', 'Overlays', 'Disclosure', 'Feedback'] }],
+  stories: ['../src/components/**/*.stories.ts', './pages/*.stories.ts'],
+  storySorts: [
+    { order: ['Core', 'Wrappers', 'Buttons', 'Forms', 'Overlays', 'Disclosure', 'Feedback'] },
+  ],
   framework: {
     name: '@storybook/vue3-vite',
     // Skip the library build and declaration plugins.

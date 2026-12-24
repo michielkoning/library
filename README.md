@@ -62,14 +62,17 @@ Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scr
 
 After installing dependencies, run `pnpm storybook` and open [localhost:6006](http://localhost:6006). Select **Buttons → AppButton → Default** to edit the button label in Controls. Switch between **Solid**, **Outline**, and **Subtle** to compare variants with the same label.
 
-| Sidebar group | Components |
+| Sidebar group | Contents |
 | --- | --- |
+| Core | Typography |
 | Wrappers | CenterWrapper, ClickableWrapper |
 | Buttons | AppButton, AppPagination |
 | Forms | AppForm, CheckboxField, CheckboxGroup, FormErrorMessage, FormField, FormFieldset, RadioGroup, SearchField, SelectField, TextField, TextareaField |
 | Overlays | AppDialog, AppPopover |
 | Disclosure | AppBreadcrumb, AppCarousel, AppTabs, ScrollSpy, SummaryDetails |
 | Feedback | AppNotification |
+
+Open **Core → Typography** to compare the WDT theme’s heading levels, body text, links, blockquotes, lists, and code.
 
 Try **Disclosure → SummaryDetails → Accordion** to see how three questions share a single `name` so only one answer opens at a time. Use **Disclosure → AppTabs** to try keyboard navigation or **Forms → AppForm** to test validation and submission locally.
 
@@ -110,7 +113,7 @@ Export public components from [src/index.ts](src/index.ts). Shared styles and th
 
 ### Writing stories
 
-Storybook discovers `src/components/**/*.stories.ts` automatically. Set the story metadata `title` to `Group/ComponentName`, such as `Buttons/AppPagination`. Components under `Forms/` inherit their group from the folder. When regrouping stories, preserve their IDs and export names so existing links still work. The [Storybook configuration](.storybook/main.ts) sets the sidebar order.
+Storybook discovers component stories in `src/components/**/*.stories.ts` and reference pages in `.storybook/pages/*.stories.ts`. Set the metadata `title` to the sidebar path, such as `Buttons/AppPagination` or [`Core/Typography`](.storybook/pages/Typography.stories.ts). Components under `Forms/` inherit their group from the folder. When regrouping stories, preserve their IDs and export names so existing links still work. The [Storybook configuration](.storybook/main.ts) sets the sidebar order.
 
 - Start with a typed `Default` story. Supply required props and enough content to demonstrate the component. Leave optional props such as `placeholder` unset unless the story demonstrates them.
 - For a `variant` prop, add a named story for each value. Keep the text and other props in `meta.args` and vary only `variant`. See [AppButton](src/components/AppButton/AppButton.stories.ts) and [AppNotification](src/components/AppNotification/AppNotification.stories.ts).
