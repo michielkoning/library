@@ -1,6 +1,6 @@
 # @m11g/library
 
-A Vue 3 component library for building interfaces with shared styles and theme tokens. It includes buttons, dialogs, popovers, notifications, navigation components, carousels, and form controls. The components are written in TypeScript. The repository also includes a Vite demo app for trying components and inspecting the color palette.
+A Vue 3 component library for building interfaces with shared styles and theme tokens. It includes buttons, dialogs, popovers, notifications, navigation components, carousels, and form controls. The components are written in TypeScript. The repository also includes a Vite demo app and Storybook examples for exploring components and theme styles.
 
 ## Use in a Vue app
 
@@ -56,7 +56,7 @@ pnpm install
 pnpm dev
 ```
 
-Open the URL Vite prints. The demo has dedicated pages for forms, carousels, scroll spy, and colors.
+Open the URL Vite prints. The demo has dedicated pages for forms, carousels, and scroll spy.
 
 ## Explore components in Storybook
 
@@ -64,7 +64,7 @@ After installing dependencies, run `pnpm storybook` and open [localhost:6006](ht
 
 | Sidebar group | Contents |
 | --- | --- |
-| Core | Typography |
+| Core | Buttons, Colors, Typography |
 | Wrappers | CenterWrapper, ClickableWrapper |
 | Buttons | AppButton, AppPagination |
 | Forms | AppForm, CheckboxField, CheckboxGroup, FormErrorMessage, FormField, FormFieldset, RadioGroup, SearchField, SelectField, TextField, TextareaField |
@@ -72,7 +72,7 @@ After installing dependencies, run `pnpm storybook` and open [localhost:6006](ht
 | Disclosure | AppBreadcrumb, AppCarousel, AppTabs, ScrollSpy, SummaryDetails |
 | Feedback | AppNotification |
 
-Open **Core → Typography** to compare the WDT theme’s heading levels, body text, links, blockquotes, lists, and code.
+Use **Core → Buttons** to compare button variants across themes. **Core → Colors** shows the WDT theme’s CSS variables and color scales. **Core → Typography** shows heading levels, body text, links, blockquotes, lists, and code.
 
 Try **Disclosure → SummaryDetails → Accordion** to see how three questions share a single `name` so only one answer opens at a time. Use **Disclosure → AppTabs** to try keyboard navigation or **Forms → AppForm** to test validation and submission locally.
 
