@@ -72,6 +72,8 @@ Use **Core → Buttons** to compare button variants across themes. **Core → Co
 
 Try **Disclosure → SummaryDetails → Accordion** to see how three questions share a single `name` so only one answer opens at a time. Use **Disclosure → AppTabs** to try keyboard navigation or **Forms → AppForm** to test validation and submission locally.
 
+Use the **Color mode** toolbar menu to choose **System** (default), **Light**, or **Dark**.
+
 The [preview](.storybook/preview.ts) loads the base styles, WDT theme, and fonts. It uses an in-memory Vue Router so you can try links and pagination without leaving the story.
 
 ## Development commands
