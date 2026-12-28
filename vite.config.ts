@@ -26,6 +26,7 @@ export default defineConfig(({ isSsrBuild }) => ({
     !isSsrBuild &&
       dts({
         processor: "vue",
+        entryRoot: "src",
         tsconfigPath: "./tsconfig.app.json",
       }),
     vue({
