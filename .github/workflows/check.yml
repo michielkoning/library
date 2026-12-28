@@ -37,7 +37,8 @@ jobs:
     if: >-
       github.event.pull_request.user.login == 'dependabot[bot]' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.head_ref, 'dependabot/github_actions/actions-minor-and-patch-') &&
+      (startsWith(github.head_ref, 'dependabot/npm_and_yarn/minor-and-patch-') ||
+       startsWith(github.head_ref, 'dependabot/github_actions/actions-minor-and-patch-')) &&
       !github.event.pull_request.draft
     permissions:
       contents: write
@@ -45,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Squash the verified GitHub Actions update
+      - name: Squash the verified Dependabot group
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
