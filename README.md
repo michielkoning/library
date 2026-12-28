@@ -134,7 +134,9 @@ Run `pnpm test AppButton` while working on [AppButton](src/components/AppButton/
 
 `pnpm test:coverage` generates a V8 report for every component, including files that no test imports. Open `coverage/index.html` to inspect missed branches, or read `coverage/coverage-summary.json` for per-file totals. A component can execute every line while still missing a branch, such as a disabled state.
 
-## Before pushing to main
+## Before merging a pull request
+
+The protected `main` branch requires a pull request and a passing `check` job. The release app can push the automated version commit and tag together. Force pushes and branch deletion are blocked for everyone.
 
 **A push or merge to `main` can publish a patch release, including a documentation-only change.** The [Release workflow](.github/workflows/release.yml) runs these checks before it bumps the version, publishes to npm, pushes the version commit and tag, and creates a GitHub release.
 
