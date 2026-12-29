@@ -16,9 +16,9 @@ withDefaults(
 </script>
 
 <template>
-  <dialog :id="id" closedby="any" :aria-label="title" :class="`dialog-${size}`">
+  <dialog :id="id" closedby="any" :aria-labelledby="`${id}-title`" :class="`dialog-${size}`">
     <header>
-      <h2>{{ title }}</h2>
+      <h2 :id="`${id}-title`">{{ title }}</h2>
       <button :commandfor="id" command="close" class="btn-close" :aria-label="labelClose">
         <icon icon="solar:close-circle-bold" />
       </button>
