@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, ref, useId, useTemplateRef } from 'vue'
+import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
 
 const props = defineProps<{
   tabs: {
@@ -8,67 +8,54 @@ const props = defineProps<{
   }[]
 }>()
 
-const selectedTab = ref(0)
-
 const id = useId()
-
 const anchor = computed(() => `--${id}`)
+const total = computed(() => props.tabs.length)
+const selectedId = ref(props.tabs[0]?.id)
+const tablist = useTemplateRef('tablist')
 
-const nextTab = () => {
-  if (selectedTab.value === props.tabs.length - 1) {
-    goToTab(0)
-  } else {
-    goToTab(selectedTab.value + 1)
-  }
+watch(
+  () => props.tabs.map((tab) => tab.id),
+  async (ids, previous) => {
+    const focused = tablist.value?.contains(document.activeElement)
+    const index = selectedId.value === undefined ? 0 : previous.indexOf(selectedId.value)
+    if (selectedId.value === undefined || !ids.includes(selectedId.value)) {
+      selectedId.value = ids[Math.min(index, ids.length - 1)]
+    }
+
+    // Moving a keyed button can also drop focus, even when its ID survives.
+    if (focused && ids.length) {
+      await nextTick()
+      if (document.activeElement === document.body) {
+        tablist.value?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus()
+      }
+    }
+  },
+)
+
+function goToTab(index: number) {
+  selectedId.value = props.tabs[index]?.id
+  // Vue's v-for ref array does not track DOM order after a reorder.
+  tablist.value?.querySelectorAll('button')[index]?.focus()
 }
-
-const previousTab = () => {
-  if (selectedTab.value === 0) {
-    goToTab(props.tabs.length - 1)
-  } else {
-    goToTab(selectedTab.value - 1)
-  }
-}
-
-const firstTab = () => {
-  goToTab(0)
-}
-
-const lastTab = () => {
-  goToTab(props.tabs.length - 1)
-}
-
-const tabButtons = useTemplateRef('button')
-
-const goToTab = (tab: number) => {
-  if (tabButtons.value?.length && tabButtons.value[tab]) {
-    tabButtons.value[tab].focus()
-  }
-  selectedTab.value = tab
-}
-
-const total = computed(() => {
-  return props.tabs.length
-})
 </script>
 
 <template>
   <div class="tabs">
-    <ul role="tablist">
+    <ul v-if="total" ref="tablist" role="tablist">
       <li v-for="(tab, index) in tabs" :key="tab.id" role="presentation">
         <button
           :id="`tab-${tab.id}-${id}`"
-          ref="button"
           type="button"
           role="tab"
-          :aria-selected="selectedTab === index"
+          :aria-selected="selectedId === tab.id"
           :aria-controls="`panel-${tab.id}-${id}`"
-          :tabindex="selectedTab === index ? undefined : '-1'"
-          @keydown.right="nextTab"
-          @keydown.left="previousTab"
-          @keydown.home="firstTab"
-          @keydown.end="lastTab"
-          @click="selectedTab = index"
+          :tabindex="selectedId === tab.id ? undefined : '-1'"
+          @keydown.right.prevent="goToTab((index + 1) % total)"
+          @keydown.left.prevent="goToTab((index + total - 1) % total)"
+          @keydown.home.prevent="goToTab(0)"
+          @keydown.end.prevent="goToTab(total - 1)"
+          @click="selectedId = tab.id"
         >
           {{ tab.title }}
         </button>
@@ -76,14 +63,15 @@ const total = computed(() => {
     </ul>
     <div class="panel">
       <div
-        v-for="(tab, index) in tabs"
+        v-for="tab in tabs"
         :id="`panel-${tab.id}-${id}`"
         :key="tab.id"
         :aria-labelledby="`tab-${tab.id}-${id}`"
         role="tabpanel"
+        :hidden="selectedId !== tab.id"
         tabindex="0"
         :class="{
-          active: selectedTab === index,
+          active: selectedId === tab.id,
         }"
       >
         <slot :name="tab.id" />
